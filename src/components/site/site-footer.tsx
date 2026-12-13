@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Youtube, MessageCircle } from "lucide-react";
-import logo from "@/assets/image.png";
+import { r2Asset } from "@/lib/assets";
+
+const logo = r2Asset("website-assets/logo.webp");
 
 const columns = [
   {

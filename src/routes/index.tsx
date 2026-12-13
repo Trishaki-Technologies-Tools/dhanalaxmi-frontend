@@ -10,10 +10,12 @@ import {
   Truck,
   Quote,
 } from "lucide-react";
-import editorialPortrait from "@/assets/editorial-portrait.jpg";
-import editorialHands from "@/assets/editorial-hands.jpg";
-import craftImage from "@/assets/craft.jpg";
+import { r2Asset } from "@/lib/assets";
 import { useCatalog } from "@/lib/catalog-store";
+
+const editorialPortrait = r2Asset("website-assets/1787214308920-editorial-portrait.jpg");
+const editorialHands = r2Asset("website-assets/1787214308097-editorial-hands.jpg");
+const craftImage = r2Asset("website-assets/1787214307298-craft.jpg");
 import { ProductCard } from "@/components/site/product-card";
 import { Reveal, SectionHeading } from "@/components/site/reveal";
 import { HeroCarousel } from "@/components/site/hero-carousel";

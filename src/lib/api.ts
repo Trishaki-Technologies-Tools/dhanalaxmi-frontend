@@ -1,4 +1,6 @@
-const API_BASE = "https://dhanalaxmi-backend-production.up.railway.app/api";
+const API_BASE =
+  (import.meta.env["VITE_API_URL"] as string) ||
+  (typeof window !== "undefined" ? `${window.location.origin}/api` : "https://dhanalaxmi.trishaki.com/api");
 
 export function getAuthToken(): string | null {
   try {
@@ -64,6 +66,15 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   }
 
   if (!response.ok) {
+    if (response.status === 401 && !endpoint.includes("/auth/login") && !endpoint.includes("/auth/verify-otp")) {
+      removeAuthToken();
+      try {
+        localStorage.removeItem("dj-auth-v1");
+        localStorage.removeItem("dj-user-profile");
+      } catch {
+        /* ignore */
+      }
+    }
     throw new Error(data?.message || `Server responded with status ${response.status}`);
   }
 
@@ -102,6 +113,11 @@ export const api = {
     getProfile: () => request<{ user: any }>("/auth/profile"),
     updateProfile: (data: any) =>
       request<{ user: any }>("/auth/profile", {
+        method: "PUT",
+        body: JSON.stringify(data),
+      }),
+    updateAdminCredentials: (data: { email: string; password?: string }) =>
+      request<{ message: string; user: any; token: string }>("/auth/admin/credentials", {
         method: "PUT",
         body: JSON.stringify(data),
       }),
@@ -190,6 +206,21 @@ export const api = {
         method: "POST",
         body: JSON.stringify(data),
       }),
+    createRazorpayOrder: (data: { amount: number; currency?: string; receipt?: string }) =>
+      request<{ success: boolean; orderId: string; amount: number; currency: string; keyId: string }>("/orders/razorpay/create-order", {
+        method: "POST",
+        body: JSON.stringify(data),
+      }),
+    verifyRazorpayPayment: (data: {
+      razorpay_order_id: string;
+      razorpay_payment_id: string;
+      razorpay_signature: string;
+      orderDetails: any;
+    }) =>
+      request<{ success: boolean; order: any }>("/orders/razorpay/verify", {
+        method: "POST",
+        body: JSON.stringify(data),
+      }),
     getUserOrders: () => request<{ orders: any[] }>("/orders/user"),
     track: (identifier: string) => request<{ order: any }>(`/orders/track/${identifier}`),
     getAllAdmin: () => request<{ orders: any[] }>("/orders/admin/all"),
@@ -198,6 +229,10 @@ export const api = {
       request<{ message: string; order: any }>(`/orders/admin/${id}`, {
         method: "PUT",
         body: JSON.stringify(data),
+      }),
+    cancel: (id: string) =>
+      request<{ order: any }>(`/orders/${id}/cancel`, {
+        method: "PUT",
       }),
   },
   coupons: {
@@ -221,20 +256,35 @@ export const api = {
         method: "POST",
         body: JSON.stringify(data),
       }),
+    getStore: () => request<{ settings: any }>("/settings/store"),
+    updateStore: (data: any) =>
+      request<{ settings: any }>("/settings/store", {
+        method: "PUT",
+        body: JSON.stringify(data),
+      }),
   },
   upload: {
-    image: (file: File) => {
+    image: (file: File, folder: "products" | "website-assets" | "app-assets" = "products") => {
       const formData = new FormData();
+      formData.append("folder", folder);
       formData.append("image", file);
-      return request<{ message: string; url: string }>("/upload", {
-        method: "POST",
-        body: formData,
-      });
+      return request<{ message: string; url: string; key: string; folder: string }>(
+        `/upload?folder=${encodeURIComponent(folder)}`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
     },
-    multiple: (files: File[]) => {
+    multiple: (files: File[], folder: "products" | "website-assets" | "app-assets" = "products") => {
       const formData = new FormData();
+      formData.append("folder", folder);
       files.forEach((f) => formData.append("images", f));
-      return request<{ message: string; images: Array<{ originalName: string; url: string }> }>("/upload/multiple", {
+      return request<{
+        message: string;
+        folder: string;
+        images: Array<{ originalName: string; url: string; key: string; folder: string }>;
+      }>(`/upload/multiple?folder=${encodeURIComponent(folder)}`, {
         method: "POST",
         body: formData,
       });

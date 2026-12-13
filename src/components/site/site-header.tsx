@@ -19,7 +19,9 @@ import { useCatalog } from "@/lib/catalog-store";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
-import logo from "@/assets/image.png";
+import { r2Asset } from "@/lib/assets";
+
+const logo = r2Asset("website-assets/logo.webp");
 
 const announcements = [
   "Complimentary insured shipping across India",
@@ -40,7 +42,10 @@ const nav = [
 
 function AnnouncementBar() {
   return (
-    <div className="overflow-hidden bg-maroon-deep py-2.5 text-primary-foreground">
+    <div
+      className="overflow-hidden py-2.5 text-primary-foreground"
+      style={{ background: "linear-gradient(to right, #530b0d 0%, #530b0d 100%)" }}
+    >
       <div className="flex w-max animate-marquee">
         {[0, 1].map((dup) => (
           <div key={dup} className="flex shrink-0">

@@ -5,8 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "dev:local": "vite dev --mode dev",
+    "dev:prod": "vite dev --mode prod",
+    "build": "vite build --mode prod",
+    "build:local": "vite build --mode dev",
+    "build:prod": "vite build --mode prod",
+    "build:fullstack": "npm run build:prod && npm --prefix backend install && npm --prefix backend run build",
+    "start": "node backend/dist/server.js",
+    "env:local": "node scripts/switch-env.js local",
+    "env:prod": "node scripts/switch-env.js prod",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write ."

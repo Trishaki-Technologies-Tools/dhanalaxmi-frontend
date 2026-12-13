@@ -34,11 +34,18 @@ dist-ssr
 # Scratch and local test packs
 scratch/
 test_upload_pack/
+backend/r2-backup/
 
 # Environment variables (NEVER commit secrets to GitHub)
 .env
 .env.*
+*.env
+local.env
+prod.env
 !.env.example
 backend/.env
 backend/.env.*
+backend/*.env
+backend/local.env
+backend/prod.env
 !backend/.env.example

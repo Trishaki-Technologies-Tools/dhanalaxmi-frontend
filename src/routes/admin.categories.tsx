@@ -22,9 +22,9 @@ function AdminCategories() {
     
     setIsUploadingImage(true);
     try {
-      const res = await api.upload.image(file);
+      const res = await api.upload.image(file, "website-assets");
       update({ image: res.url });
-      toast.success("Image uploaded successfully");
+      toast.success("Image uploaded to website-assets/");
     } catch (err) {
       toast.error("Failed to upload image");
     } finally {

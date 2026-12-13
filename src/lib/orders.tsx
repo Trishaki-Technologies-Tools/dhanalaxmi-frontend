@@ -77,6 +77,7 @@ type OrdersContextValue = {
       status?: Order["status"];
     }
   ) => Promise<Order>;
+  addOrder: (order: Order) => void;
   getOrder: (id: string) => Order | undefined;
   updateOrder: (id: string, patch: Partial<Order>) => void;
   cancelOrder: (id: string, reason: string) => void;
@@ -113,13 +114,13 @@ function readStored(): Order[] {
 export function OrdersProvider({ children }: { children: ReactNode }) {
   const [all, setAll] = useState<Order[]>([]);
   const [now, setNow] = useState(() => Date.now());
-  const { phone, user } = useAuth();
+  const { phone, user, isAuthenticated } = useAuth();
 
   // Load orders from Backend MySQL DB on startup / auth change
   useEffect(() => {
     async function loadUserOrders() {
       const token = localStorage.getItem("dj-auth-token");
-      if (!token) {
+      if (!token || !isAuthenticated) {
         setAll(readStored());
         return;
       }
@@ -164,7 +165,7 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     }
 
     loadUserOrders();
-  }, [phone, user]);
+  }, [isAuthenticated, phone, user]);
 
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 5000);
@@ -224,6 +225,20 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
     return createdOrder;
   }, []);
 
+  const addOrder = useCallback((order: Order) => {
+    setAll((prev) => {
+      const exists = prev.some((o) => o.id === order.id);
+      if (exists) return prev;
+      const next = [order, ...prev];
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
+  }, []);
+
   const orders = useMemo(
     () => (phone ? all.filter((o) => o.phone === phone || true) : all),
     [all, phone]
@@ -250,6 +265,9 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
   const cancelOrder = useCallback(
     (id: string, reason: string) => {
       updateOrder(id, { status: "cancelled", cancelledAt: Date.now(), cancelReason: reason });
+      api.orders.cancel(id).catch((err) => {
+        console.error("Failed to sync order cancellation to MySQL", err);
+      });
     },
     [updateOrder]
   );
@@ -319,13 +337,14 @@ export function OrdersProvider({ children }: { children: ReactNode }) {
       allOrders: all,
       now,
       placeOrder,
+      addOrder,
       getOrder,
       updateOrder,
       cancelOrder,
       requestReturn,
       findOrder,
     }),
-    [orders, all, now, placeOrder, getOrder, updateOrder, cancelOrder, requestReturn, findOrder]
+    [orders, all, now, placeOrder, addOrder, getOrder, updateOrder, cancelOrder, requestReturn, findOrder]
   );
 
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>;

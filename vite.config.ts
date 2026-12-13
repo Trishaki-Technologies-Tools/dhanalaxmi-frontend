@@ -95,8 +95,13 @@ function msg91Plugin(): Plugin {
               let templateId = process.env["MSG91_TEMPLATE_ID"] || "";
 
               const envCandidates = [
+                path.resolve(process.cwd(), "backend/local.env"),
+                path.resolve(process.cwd(), "backend/prod.env"),
                 path.resolve(process.cwd(), "backend/.env.production"),
                 path.resolve(process.cwd(), "backend/.env"),
+                path.resolve(process.cwd(), "local.env"),
+                path.resolve(process.cwd(), "prod.env"),
+                path.resolve(process.cwd(), ".env"),
               ];
               for (const p of envCandidates) {
                 if ((!authkey || !templateId) && fs.existsSync(p)) {
@@ -169,16 +174,62 @@ function msg91Plugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    TanStackRouterVite(),
-    react(),
-    tsconfigPaths(),
-    msg91Plugin(),
-  ],
-  build: {
-    outDir: "dist",
-    emptyOutDir: true,
-  },
+function parseEnvFile(filePath: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  if (!fs.existsSync(filePath)) return result;
+  const content = fs.readFileSync(filePath, "utf-8");
+  for (const rawLine of content.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eqIdx = line.indexOf("=");
+    if (eqIdx === -1) continue;
+    const key = line.slice(0, eqIdx).trim();
+    let val = line.slice(eqIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    result[key] = val;
+  }
+  return result;
+}
+
+export default defineConfig(({ mode }) => {
+  const isProd = mode === "production" || mode === "prod";
+  const preferredFile = isProd ? "prod.env" : "local.env";
+
+  const candidates = [
+    path.resolve(process.cwd(), preferredFile),
+    path.resolve(process.cwd(), `.env.${mode}`),
+    path.resolve(process.cwd(), ".env"),
+  ];
+
+  let selectedEnv: Record<string, string> = {};
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      selectedEnv = parseEnvFile(candidate);
+      break;
+    }
+  }
+
+  const defines: Record<string, string> = {};
+  for (const [key, val] of Object.entries(selectedEnv)) {
+    if (key.startsWith("VITE_")) {
+      defines[`import.meta.env.${key}`] = JSON.stringify(val);
+    }
+  }
+
+  return {
+    define: defines,
+    plugins: [
+      tailwindcss(),
+      TanStackRouterVite(),
+      react(),
+      tsconfigPaths(),
+      msg91Plugin(),
+    ],
+    build: {
+      outDir: "dist",
+      emptyOutDir: true,
+    },
+  };
 });

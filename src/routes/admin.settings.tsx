@@ -119,9 +119,13 @@ function AdminSettings() {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <AdminButton
-            onClick={() => {
-              saveSettings(draft);
-              toast.success("Settings saved");
+            onClick={async () => {
+              try {
+                await saveSettings(draft);
+                toast.success("Settings saved to MySQL");
+              } catch (err: any) {
+                toast.error(err?.message || "Failed to save settings");
+              }
             }}
           >
             Save settings
@@ -151,14 +155,18 @@ function AdminSettings() {
         </div>
         <div className="mt-5">
           <AdminButton
-            onClick={() => {
+            onClick={async () => {
               if (!nextEmail.trim()) {
                 toast.error("Email is required");
                 return;
               }
-              updateCredentials(nextEmail.trim(), nextPassword || undefined);
-              setNextPassword("");
-              toast.success("Credentials updated");
+              try {
+                await updateCredentials(nextEmail.trim(), nextPassword || undefined);
+                setNextPassword("");
+                toast.success("Credentials updated in MySQL");
+              } catch (err: any) {
+                toast.error(err?.message || "Failed to update credentials");
+              }
             }}
           >
             Update credentials

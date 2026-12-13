@@ -6,12 +6,20 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:local": "tsx watch src/server.ts",
+    "dev:prod": "tsx watch --env-file=prod.env src/server.ts",
     "build": "prisma generate && tsc",
     "start": "node dist/server.js",
+    "r2:backup": "tsx scripts/backup-r2.ts",
+    "r2:sync-dev": "tsx scripts/sync-to-dev-bucket.ts",
+    "env:local": "node -e \"import('node:fs').then(fs => { fs.copyFileSync('local.env', '.env'); console.log('✅ Backend environment set to local.env'); })\"",
+    "env:prod": "node -e \"import('node:fs').then(fs => { fs.copyFileSync('prod.env', '.env'); console.log('✅ Backend environment set to prod.env'); })\"",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
-    "seed": "tsx prisma/seed.ts"
+    "seed": "tsx prisma/seed.ts",
+    "seed:admin": "node scripts/seed-admin.js",
+    "seed:products": "node scripts/seed-products.cjs"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -26,6 +34,7 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.2.0",
+    "razorpay": "^2.9.8",
     "zod": "^3.24.2"
   },
   "devDependencies": {

@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { Lock, Mail, ShieldCheck } from "lucide-react";
-import { ADMIN_EMAIL, ADMIN_PASSWORD, useAdmin } from "@/lib/admin";
+import { useAdmin } from "@/lib/admin";
 
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
@@ -109,9 +109,9 @@ function AdminLoginPage() {
           </button>
 
           <div className="mt-6 rounded-lg border border-dashed border-maroon/30 bg-maroon-soft/50 p-4 text-xs text-muted-foreground">
-            <p className="font-semibold uppercase tracking-[0.16em] text-maroon">Demo access</p>
+            <p className="font-semibold uppercase tracking-[0.16em] text-maroon">Database-backed auth</p>
             <p className="mt-1.5">
-              {ADMIN_EMAIL} · {ADMIN_PASSWORD}
+              Sign in with your administrator account stored in MySQL.
             </p>
           </div>
         </motion.form>

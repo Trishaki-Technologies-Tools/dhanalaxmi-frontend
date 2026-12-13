@@ -328,3 +328,42 @@ export const getAllCustomers = async (req: Request, res: Response) => {
     return res.status(500).json({ message: "Failed to fetch customers." });
   }
 };
+
+export const updateAdminCredentials = async (req: AuthRequest, res: Response) => {
+  try {
+    if (!req.user) return res.status(401).json({ message: "Unauthorized" });
+
+    const { email, password } = req.body as { email?: string; password?: string };
+    const normalizedEmail = email?.trim().toLowerCase();
+    if (!normalizedEmail) {
+      return res.status(400).json({ message: "Email is required." });
+    }
+
+    const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
+    if (existing && existing.id !== req.user.id) {
+      return res.status(409).json({ message: "Email is already in use by another account." });
+    }
+
+    const data: { email: string; password?: string } = { email: normalizedEmail };
+    if (password && password.trim().length > 0) {
+      data.password = await bcrypt.hash(password.trim(), 10);
+    }
+
+    const user = await prisma.user.update({
+      where: { id: req.user.id },
+      data,
+      select: { id: true, email: true, name: true, role: true },
+    });
+
+    const token = jwt.sign(
+      { id: user.id, email: user.email, role: user.role },
+      process.env.JWT_SECRET || "dhanalaxmi_secret",
+      { expiresIn: "7d" }
+    );
+
+    return res.json({ message: "Admin credentials updated successfully.", user, token });
+  } catch (error) {
+    console.error("updateAdminCredentials Error:", error);
+    return res.status(500).json({ message: "Failed to update admin credentials." });
+  }
+};

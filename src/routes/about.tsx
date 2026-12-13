@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import craftImage from "@/assets/craft.jpg";
+import { r2Asset } from "@/lib/assets";
 import { Reveal, SectionHeading } from "@/components/site/reveal";
+
+const craftImage = r2Asset("website-assets/1787214307298-craft.jpg");
 
 export const Route = createFileRoute("/about")({
   head: () => ({

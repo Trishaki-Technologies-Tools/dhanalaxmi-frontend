@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Eye, EyeOff, Pencil, Plus, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Eye, EyeOff, Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import {
   deleteBanner,
@@ -13,6 +13,7 @@ import {
   type PromoTile,
 } from "@/lib/catalog-store";
 import { AdminButton, Field, Panel, TextArea } from "@/components/admin/ui";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/admin/banners")({
   component: AdminBanners,
@@ -48,6 +49,30 @@ function AdminBanners() {
   const { banners, promos, categories } = useCatalog();
   const [banner, setBanner] = useState<Banner | null>(null);
   const [promo, setPromo] = useState<PromoTile | null>(null);
+  const [uploadingTarget, setUploadingTarget] = useState<"banner" | "promo" | null>(null);
+
+  const handleAssetUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    target: "banner" | "promo"
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingTarget(target);
+    try {
+      const res = await api.upload.image(file, "website-assets");
+      if (target === "banner") {
+        setBanner((b) => (b ? { ...b, image: res.url } : b));
+      } else {
+        setPromo((p) => (p ? { ...p, image: res.url } : p));
+      }
+      toast.success("Image uploaded to website-assets/");
+    } catch {
+      toast.error("Failed to upload image");
+    } finally {
+      setUploadingTarget(null);
+      e.target.value = "";
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -112,11 +137,29 @@ function AdminBanners() {
                 ))}
               </select>
             </label>
-            <Field
-              label="Image URL"
-              value={banner.image}
-              onChange={(v) => setBanner({ ...banner, image: v })}
-            />
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <Field
+                  label="Image URL"
+                  value={banner.image}
+                  onChange={(v) => setBanner({ ...banner, image: v })}
+                />
+              </div>
+              <label className="mb-0.5 flex h-9.5 cursor-pointer items-center justify-center rounded-lg border border-border bg-secondary px-3 hover:border-maroon" title="Upload banner to R2 website-assets/">
+                {uploadingTarget === "banner" ? (
+                  <Loader2 className="size-4 animate-spin text-maroon" />
+                ) : (
+                  <Upload className="size-4 text-muted-foreground" />
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(e) => handleAssetUpload(e, "banner")}
+                  disabled={uploadingTarget !== null}
+                />
+              </label>
+            </div>
             <Field
               label="Image alt text"
               value={banner.alt}
@@ -253,11 +296,29 @@ function AdminBanners() {
               value={promo.cta}
               onChange={(v) => setPromo({ ...promo, cta: v })}
             />
-            <Field
-              label="Image URL"
-              value={promo.image}
-              onChange={(v) => setPromo({ ...promo, image: v })}
-            />
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <Field
+                  label="Image URL"
+                  value={promo.image}
+                  onChange={(v) => setPromo({ ...promo, image: v })}
+                />
+              </div>
+              <label className="mb-0.5 flex h-9.5 cursor-pointer items-center justify-center rounded-lg border border-border bg-secondary px-3 hover:border-maroon" title="Upload promo to R2 website-assets/">
+                {uploadingTarget === "promo" ? (
+                  <Loader2 className="size-4 animate-spin text-maroon" />
+                ) : (
+                  <Upload className="size-4 text-muted-foreground" />
+                )}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(e) => handleAssetUpload(e, "promo")}
+                  disabled={uploadingTarget !== null}
+                />
+              </label>
+            </div>
             <label className="block">
               <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                 Links to category

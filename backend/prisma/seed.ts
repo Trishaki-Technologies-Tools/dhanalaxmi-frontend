@@ -14,6 +14,10 @@ const categories = [
   { slug: "idols", name: "Silver Idols", tagline: "Devotion in 92.5" },
 ];
 
+const R2_PUBLIC_URL = (
+  process.env.R2_PUBLIC_DOMAIN || "https://pub-51a7bb4d9a174e2383db26f666d1e2a5.r2.dev"
+).replace(/\/+$/, "");
+
 const products = [
   {
     name: "Nithya Cuff Bracelet",
@@ -22,7 +26,7 @@ const products = [
     categoryLabel: "Bracelets",
     price: 5990,
     mrp: 7200,
-    image: "/assets/p-bracelets-1.jpg",
+    image: `${R2_PUBLIC_URL}/products/1787214313478-p-bracelets-1.jpg`,
     weight: 14.8,
     occasion: "Everyday",
     collection: "Signature",
@@ -36,7 +40,7 @@ const products = [
     categoryLabel: "Silver Rings",
     price: 4290,
     mrp: 5200,
-    image: "/assets/p-rings-1.jpg",
+    image: `${R2_PUBLIC_URL}/products/1787214341656-p-rings-1.jpg`,
     weight: 6.2,
     occasion: "Wedding",
     collection: "Wedding",
@@ -50,7 +54,7 @@ const products = [
     categoryLabel: "Silver Chains",
     price: 6890,
     mrp: 8400,
-    image: "/assets/p-chains-1.jpg",
+    image: `${R2_PUBLIC_URL}/products/1787214318298-p-chains-1.jpg`,
     weight: 18.4,
     occasion: "Everyday",
     collection: "Signature",
@@ -64,7 +68,7 @@ const products = [
     categoryLabel: "Kada",
     price: 8990,
     mrp: 10800,
-    image: "/assets/p-kada-1.jpg",
+    image: `${R2_PUBLIC_URL}/products/1787214328782-p-kada-1.jpg`,
     weight: 42.5,
     occasion: "Everyday",
     collection: "Signature",
@@ -78,7 +82,7 @@ const products = [
     categoryLabel: "Payal",
     price: 5490,
     mrp: 6600,
-    image: "/assets/p-payal-1.jpg",
+    image: `${R2_PUBLIC_URL}/products/1787214332773-p-payal-1.jpg`,
     weight: 24.6,
     occasion: "Festive",
     collection: "Signature",
@@ -92,7 +96,7 @@ const products = [
     categoryLabel: "Silver Idols",
     price: 18900,
     mrp: 22500,
-    image: "/assets/cat-idols.jpg",
+    image: `${R2_PUBLIC_URL}/website-assets/1787214304571-cat-idols.jpg`,
     weight: 96.0,
     occasion: "Gifting",
     collection: "Temple",

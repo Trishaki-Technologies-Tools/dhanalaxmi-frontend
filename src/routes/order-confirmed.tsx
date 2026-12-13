@@ -30,6 +30,7 @@ export const Route = createFileRoute("/order-confirmed")({
 });
 
 const methodLabels: Record<string, string> = {
+  razorpay: "Razorpay (UPI / Card / NetBanking)",
   upi: "UPI",
   card: "Card",
   cod: "Cash on delivery",

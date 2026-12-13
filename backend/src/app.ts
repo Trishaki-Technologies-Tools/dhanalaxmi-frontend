@@ -1,6 +1,9 @@
+import "./config/env.js";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 
 import authRoutes from "./routes/auth.routes.js";
 import productRoutes from "./routes/product.routes.js";
@@ -13,8 +16,6 @@ import settingsRoutes from "./routes/settings.routes.js";
 import bannerRoutes from "./routes/banner.routes.js";
 import couponRoutes from "./routes/coupon.routes.js";
 import reviewRoutes from "./routes/review.routes.js";
-
-dotenv.config();
 
 const app = express();
 
@@ -54,5 +55,23 @@ app.use("/api/settings", settingsRoutes);
 app.use("/api/banners", bannerRoutes);
 app.use("/api/coupons", couponRoutes);
 app.use("/api/reviews", reviewRoutes);
+
+// Serve built frontend static files when present (Hostinger unified Node.js hosting)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distCandidates = [
+  path.resolve(__dirname, "../../../dist"),
+  path.resolve(process.cwd(), "../dist"),
+  path.resolve(process.cwd(), "dist"),
+];
+const frontendDistDir = distCandidates.find((dir) => fs.existsSync(path.join(dir, "index.html")));
+
+if (frontendDistDir) {
+  app.use(express.static(frontendDistDir, { index: false }));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api/")) return next();
+    return res.sendFile(path.join(frontendDistDir, "index.html"));
+  });
+}
 
 export default app;

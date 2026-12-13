@@ -17,6 +17,7 @@ import { formatINR, type Product } from "@/lib/catalog";
 import { deleteProduct, saveProduct, slugify, useCatalog } from "@/lib/catalog-store";
 import { AdminButton, Field, Panel, TextArea } from "@/components/admin/ui";
 import { api } from "@/lib/api";
+import { resolveR2AssetUrl } from "@/lib/assets";
 
 export const Route = createFileRoute("/admin/products")({
   component: AdminProducts,
@@ -116,9 +117,9 @@ function AdminProducts() {
     
     setIsUploadingImage(true);
     try {
-      const res = await api.upload.image(file);
+      const res = await api.upload.image(file, "products");
       update({ image: res.url });
-      toast.success("Image uploaded successfully");
+      toast.success("Image uploaded to products/");
     } catch (err) {
       toast.error("Failed to upload image");
     } finally {
@@ -135,7 +136,7 @@ function AdminProducts() {
     const toastId = toast.loading(`Uploading ${files.length} photos to Cloudflare R2...`);
 
     try {
-      const res = await api.upload.multiple(files);
+      const res = await api.upload.multiple(files, "products");
       if (res.images && res.images.length > 0) {
         const newMap = { ...uploadedImagesMap };
         res.images.forEach((img) => {
@@ -301,13 +302,8 @@ function AdminProducts() {
               resolvedImage = uploadedImagesMap[cleanName];
             } else if (uploadedImagesMap[filenameOnly]) {
               resolvedImage = uploadedImagesMap[filenameOnly];
-            } else if (resolvedImage.startsWith("http://") || resolvedImage.startsWith("https://")) {
-              // Valid URL - keep as is
-            } else if (resolvedImage.startsWith("/assets/")) {
-              // Local asset path
             } else {
-              // Cloudflare R2 default URL fallback
-              resolvedImage = `https://pub-942d3ce481d44239b1d6082803b50b4c.r2.dev/${filenameOnly}`;
+              resolvedImage = resolveR2AssetUrl(resolvedImage, "products");
             }
           }
 

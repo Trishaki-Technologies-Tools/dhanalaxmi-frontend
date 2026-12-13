@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import editorialPortrait from "@/assets/editorial-portrait.jpg";
+import { r2Asset } from "@/lib/assets";
+
+const editorialPortrait = r2Asset("website-assets/1787214308920-editorial-portrait.jpg");
 
 const ease = [0.22, 1, 0.36, 1] as const;
 

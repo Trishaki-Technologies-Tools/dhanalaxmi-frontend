@@ -9,35 +9,13 @@ import {
 } from "react";
 import { api, setAuthToken, removeAuthToken } from "@/lib/api";
 
-/** Demo-only admin credentials. Replace with real backend auth later. */
-export const ADMIN_EMAIL = "admin@dhanalaxmi.com";
-export const ADMIN_PASSWORD = "admin123";
-
-const STORAGE_KEY = "dj-admin-v1";
-const CREDS_KEY = "dj-admin-creds-v1";
-
-type Creds = { email: string; password: string };
-
-function readCreds(): Creds {
-  try {
-    const raw = window.localStorage.getItem(CREDS_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<Creds>;
-      if (parsed.email && parsed.password) return { email: parsed.email, password: parsed.password };
-    }
-  } catch {
-    /* ignore */
-  }
-  return { email: ADMIN_EMAIL, password: ADMIN_PASSWORD };
-}
-
 type AdminContextValue = {
   email: string | null;
   isAdmin: boolean;
   hydrated: boolean;
   signIn: (email: string, password: string) => Promise<boolean>;
   signOut: () => void;
-  updateCredentials: (email: string, password?: string) => void;
+  updateCredentials: (email: string, password?: string) => Promise<void>;
 };
 
 const AdminContext = createContext<AdminContextValue | null>(null);
@@ -81,19 +59,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const updateCredentials = useCallback((nextEmail: string, nextPassword?: string) => {
-    const current = readCreds();
-    const creds: Creds = {
+  const updateCredentials = useCallback(async (nextEmail: string, nextPassword?: string) => {
+    const res = await api.auth.updateAdminCredentials({
       email: nextEmail.trim().toLowerCase(),
-      password: nextPassword || current.password,
-    };
-    try {
-      window.localStorage.setItem(CREDS_KEY, JSON.stringify(creds));
-      window.localStorage.setItem(STORAGE_KEY, creds.email);
-    } catch {
-      /* ignore */
+      ...(nextPassword && nextPassword.trim() ? { password: nextPassword.trim() } : {}),
+    });
+    if (res.token) {
+      setAuthToken(res.token);
     }
-    setEmail(creds.email);
+    setEmail(res.user?.email ?? nextEmail.trim().toLowerCase());
   }, []);
 
   const signOut = useCallback(() => {

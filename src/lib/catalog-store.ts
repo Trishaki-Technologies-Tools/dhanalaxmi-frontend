@@ -7,9 +7,11 @@ import {
   type Product,
 } from "@/lib/catalog";
 import { api } from "@/lib/api";
-import heroCinematic from "@/assets/hero-cinematic.jpg";
-import heroEarrings from "@/assets/hero-earrings.jpg";
-import heroModel from "@/assets/hero-model.jpg";
+import { r2Asset, resolveR2AssetUrl } from "@/lib/assets";
+
+const heroCinematic = r2Asset("website-assets/1787214309877-hero-cinematic.jpg");
+const heroEarrings = r2Asset("website-assets/1787214310962-hero-earrings.jpg");
+const heroModel = r2Asset("website-assets/1787214311738-hero-model.jpg");
 
 export type Banner = {
   id: string;
@@ -191,12 +193,8 @@ export async function hydrateCatalog() {
       if (data && data.products && Array.isArray(data.products) && data.products.length > 0) {
           const apiProducts: Product[] = data.products.map((p: any) => {
             const localMatch = defaultProducts.find((lp) => lp.slug === p.slug);
-            let resolvedImage = p.image;
-            if (resolvedImage && !resolvedImage.startsWith("http") && !resolvedImage.startsWith("/assets/")) {
-              resolvedImage = `https://pub-942d3ce481d44239b1d6082803b50b4c.r2.dev/${resolvedImage}`;
-            } else if (resolvedImage && resolvedImage.startsWith("/assets/") && localMatch) {
-              resolvedImage = localMatch.image;
-            }
+            const resolvedImage =
+              resolveR2AssetUrl(p.image, "products") || localMatch?.image || "";
             
             return {
               id: p.id,
@@ -230,13 +228,9 @@ export async function hydrateCatalog() {
         if (catRes.categories && catRes.categories.length > 0) {
           const apiCategories = catRes.categories.map((c: any) => {
             const localMatch = defaultCategories.find((lc) => lc.slug === c.slug);
-            let resolvedImage = c.image;
-            if (!resolvedImage || (!resolvedImage.startsWith("http") && !resolvedImage.startsWith("/assets/"))) {
-              if (localMatch?.image) {
-                resolvedImage = localMatch.image;
-              }
-            }
-            return { ...c, image: resolvedImage || (localMatch?.image || "") };
+            const resolvedImage =
+              resolveR2AssetUrl(c.image, "website-assets") || localMatch?.image || "";
+            return { ...c, image: resolvedImage };
           });
           state = { ...state, categories: apiCategories };
           persist();
@@ -250,8 +244,25 @@ export async function hydrateCatalog() {
         if (banRes.banners || banRes.promos) {
           state = { 
             ...state, 
-            banners: banRes.banners && banRes.banners.length > 0 ? banRes.banners : state.banners,
-            promos: banRes.promos && banRes.promos.length > 0 ? banRes.promos : state.promos,
+            banners: banRes.banners && banRes.banners.length > 0
+              ? banRes.banners.map((b: any) => ({ ...b, image: resolveR2AssetUrl(b.image, "website-assets") }))
+              : state.banners,
+            promos: banRes.promos && banRes.promos.length > 0
+              ? banRes.promos.map((p: any) => ({ ...p, image: resolveR2AssetUrl(p.image, "website-assets") }))
+              : state.promos,
+          };
+          persist();
+          emit();
+        }
+      } catch (err) {}
+
+      // Fetch store settings from MySQL
+      try {
+        const storeRes = await api.settings.getStore();
+        if (storeRes.settings) {
+          state = {
+            ...state,
+            settings: { ...defaultSettings, ...storeRes.settings },
           };
           persist();
           emit();
@@ -411,8 +422,13 @@ export async function deletePromo(id: string) {
   updateCatalog({ promos: state.promos.filter((p) => p.id !== id) });
 }
 
-export function saveSettings(patch: Partial<StoreSettings>) {
-  updateCatalog({ settings: { ...state.settings, ...patch } });
+export async function saveSettings(patch: Partial<StoreSettings>) {
+  const nextSettings = { ...state.settings, ...patch };
+  updateCatalog({ settings: nextSettings });
+  const res = await api.settings.updateStore(nextSettings);
+  if (res.settings) {
+    updateCatalog({ settings: { ...defaultSettings, ...res.settings } });
+  }
 }
 
 function subscribe(listener: () => void) {

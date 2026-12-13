@@ -14,8 +14,8 @@ async function migrateAssets() {
   console.log(`📁 Scanning directory: ${ASSETS_DIR}\n`);
 
   if (!fs.existsSync(ASSETS_DIR)) {
-    console.error(`❌ Assets directory not found at ${ASSETS_DIR}`);
-    process.exit(1);
+    console.log("ℹ️ Local src/assets directory has already been removed — all storefront assets are hosted on Cloudflare R2.");
+    return;
   }
 
   const files = fs.readdirSync(ASSETS_DIR).filter((f) => /\.(jpg|jpeg|png|webp|gif|svg)$/i.test(f));
@@ -35,9 +35,12 @@ async function migrateAssets() {
     if (ext === ".gif") mimeType = "image/gif";
     if (ext === ".svg") mimeType = "image/svg+xml";
 
-    console.log(`[${i + 1}/${files.length}] Uploading ${filename}...`);
+    const isWebsiteAsset = /^(cat-|hero-|editorial-|craft\.|logo|image\.)/i.test(filename);
+    const targetFolder = isWebsiteAsset ? "website-assets" : "products";
+
+    console.log(`[${i + 1}/${files.length}] Uploading ${filename} -> ${targetFolder}/...`);
     try {
-      const publicUrl = await uploadToR2(fileBuffer, filename, mimeType);
+      const publicUrl = await uploadToR2(fileBuffer, filename, mimeType, targetFolder);
       urlMapping[filename] = publicUrl;
       console.log(`   ✅ R2 URL: ${publicUrl}`);
     } catch (err) {
