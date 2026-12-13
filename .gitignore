@@ -35,6 +35,7 @@ dist-ssr
 scratch/
 test_upload_pack/
 backend/r2-backup/
+production_files/
 
 # Environment variables (NEVER commit secrets to GitHub)
 .env
