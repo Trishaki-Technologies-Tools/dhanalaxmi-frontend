@@ -88,12 +88,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+function isAdminSubdomain() {
+  return typeof window !== "undefined" && window.location.hostname.startsWith("admin.");
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isAdminHost = isAdminSubdomain();
   const isAuthPage = pathname === "/login" || pathname === "/signup";
-  const isAdminPage = pathname.startsWith("/admin");
+  const isAdminPage = pathname.startsWith("/admin") || isAdminHost;
   const bare = isAuthPage || isAdminPage;
+
+  useEffect(() => {
+    if (isAdminHost && !pathname.startsWith("/admin")) {
+      router.navigate({ to: "/admin", replace: true });
+    }
+  }, [isAdminHost, pathname, router]);
 
   useEffect(() => {
     hydrateCatalog();

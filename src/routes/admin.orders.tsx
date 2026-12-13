@@ -243,13 +243,24 @@ function AdminOrders() {
                   >
                     Print Invoice
                   </a>
-                  <Link
-                    to="/order/$id"
-                    params={{ id: o.id }}
-                    className="ml-4 text-xs uppercase tracking-[0.14em] text-maroon underline-offset-4 hover:underline"
-                  >
-                    Customer view
-                  </Link>
+                  {typeof window !== "undefined" && window.location.hostname.startsWith("admin.") ? (
+                    <a
+                      href={`https://dhanalaxmijewellerss.com/order/${o.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-4 text-xs uppercase tracking-[0.14em] text-maroon underline-offset-4 hover:underline"
+                    >
+                      Customer view
+                    </a>
+                  ) : (
+                    <Link
+                      to="/order/$id"
+                      params={{ id: o.id }}
+                      className="ml-4 text-xs uppercase tracking-[0.14em] text-maroon underline-offset-4 hover:underline"
+                    >
+                      Customer view
+                    </Link>
+                  )}
                 </div>
               </div>
             );

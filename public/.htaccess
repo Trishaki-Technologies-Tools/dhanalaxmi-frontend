@@ -7,7 +7,7 @@
   AddType font/woff .woff
 </IfModule>
 
-# Force JavaScript Content-Type headers for module scripts on LiteSpeed / Apache
+# Force JavaScript & CSS Content-Type headers on LiteSpeed / Apache
 <FilesMatch "\.(js|mjs)$">
   <IfModule mod_headers.c>
     Header set Content-Type "application/javascript; charset=utf-8"
@@ -29,14 +29,10 @@
   </IfModule>
 </FilesMatch>
 
+# Clean SPA fallback for TanStack Router on both storefront & admin subdomains
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-
-  # Proxy /api requests to the Node.js backend running on Hostinger port 5001
-  RewriteCond %{REQUEST_URI} ^/api/ [NC]
-  RewriteRule ^api/(.*)$ http://127.0.0.1:5001/api/$1 [P,L]
-
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

@@ -19,9 +19,18 @@ import reviewRoutes from "./routes/review.routes.js";
 
 const app = express();
 
+const defaultOrigins =
+  process.env.NODE_ENV === "production"
+    ? [
+        "https://dhanalaxmijewellerss.com",
+        "https://www.dhanalaxmijewellerss.com",
+        "https://admin.dhanalaxmijewellerss.com",
+      ]
+    : ["http://localhost:3000", "http://localhost:5173"];
+
 const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(",")
-  : ["http://localhost:3000", "http://localhost:5173"];
+  ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
+  : defaultOrigins;
 
 app.use(
   cors({
@@ -29,7 +38,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes("*")) {
         callback(null, true);
       } else {
-        callback(null, true); // Permissive for initial dev setup
+        callback(new Error(`CORS origin blocked: ${origin}`));
       }
     },
     credentials: true,
@@ -71,6 +80,14 @@ if (frontendDistDir) {
   app.get("*", (req, res, next) => {
     if (req.path.startsWith("/api/")) return next();
     return res.sendFile(path.join(frontendDistDir, "index.html"));
+  });
+} else {
+  app.get("/", (_req, res) => {
+    res.json({
+      status: "OK",
+      service: "Dhanalaxmi Silver Luxe API",
+      health: "/api/health",
+    });
   });
 }
 

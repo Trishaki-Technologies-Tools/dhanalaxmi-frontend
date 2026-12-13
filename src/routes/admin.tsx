@@ -175,12 +175,21 @@ function AdminLayout() {
                 <LogOut className="size-3.5" /> Sign out
               </button>
             </div>
-            <Link
-              to="/"
-              className="inline-flex justify-center items-center gap-2 text-xs uppercase tracking-[0.14em] text-white/60 hover:text-white"
-            >
-              <ArrowRight className="size-3.5" /> Back to Store
-            </Link>
+            {typeof window !== "undefined" && window.location.hostname.startsWith("admin.") ? (
+              <a
+                href="https://dhanalaxmijewellerss.com"
+                className="inline-flex justify-center items-center gap-2 text-xs uppercase tracking-[0.14em] text-white/60 hover:text-white"
+              >
+                <ArrowRight className="size-3.5" /> Back to Store
+              </a>
+            ) : (
+              <Link
+                to="/"
+                className="inline-flex justify-center items-center gap-2 text-xs uppercase tracking-[0.14em] text-white/60 hover:text-white"
+              >
+                <ArrowRight className="size-3.5" /> Back to Store
+              </Link>
+            )}
           </div>
         </aside>
 
