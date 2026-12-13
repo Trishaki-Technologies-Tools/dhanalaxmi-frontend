@@ -200,6 +200,7 @@ export default defineConfig(({ mode }) => {
   const candidates = [
     path.resolve(process.cwd(), preferredFile),
     path.resolve(process.cwd(), `.env.${mode}`),
+    ...(isProd ? [path.resolve(process.cwd(), ".env.production")] : []),
     path.resolve(process.cwd(), ".env"),
   ];
 

@@ -19,7 +19,7 @@ router.post("/razorpay/create-order", optionalAuthenticate, createRazorpayOrder)
 router.post("/razorpay/verify", optionalAuthenticate, verifyRazorpayPayment);
 router.get("/user", authenticate, getUserOrders);
 router.get("/track/:identifier", getOrderById);
-router.put("/:id/cancel", optionalAuthenticate, cancelOrderCustomer);
+router.put("/:identifier/cancel", optionalAuthenticate, cancelOrderCustomer);
 router.get("/admin/analytics", authenticate, requireAdmin, getAnalytics);
 router.get("/admin/all", authenticate, requireAdmin, getAllOrdersAdmin);
 router.put("/admin/:id", authenticate, requireAdmin, updateOrderStatusAdmin);

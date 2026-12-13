@@ -55,7 +55,7 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
         totalAmount,
         paymentMethod: paymentMethod || "COD",
         paymentStatus: paymentMethod === "COD" ? "PENDING" : "PAID",
-        status: "PROCESSING",
+        status: "PENDING",
         items: {
           create: orderItemsData,
         },
@@ -125,13 +125,28 @@ export const getAllOrdersAdmin = async (req: Request, res: Response) => {
 
 export const updateOrderStatusAdmin = async (req: Request, res: Response) => {
   try {
-    const idStr = String(req.params.id);
+    const { id } = req.params;
     const { status, trackingNumber, paymentStatus } = req.body;
-    const numId = Number(idStr);
-    const isNumeric = !Number.isNaN(numId) && Number.isInteger(numId) && String(numId) === idStr;
+
+    const existingOrder = await prisma.order.findFirst({
+      where: {
+        OR: [
+          { orderNumber: String(id) },
+          { id: isNaN(Number(id)) ? undefined : Number(id) },
+        ],
+      },
+    });
+
+    if (!existingOrder) {
+      return res.status(404).json({ message: "Order not found." });
+    }
+
+    if (existingOrder.status === "DELIVERED" && status === "CANCELLED") {
+      return res.status(400).json({ message: "Delivered orders cannot be cancelled." });
+    }
 
     const order = await prisma.order.update({
-      where: isNumeric ? { id: numId } : { orderNumber: idStr },
+      where: { id: existingOrder.id },
       data: {
         ...(status && { status }),
         ...(trackingNumber !== undefined && { trackingNumber }),
@@ -147,28 +162,44 @@ export const updateOrderStatusAdmin = async (req: Request, res: Response) => {
 
 export const cancelOrderCustomer = async (req: AuthRequest, res: Response) => {
   try {
-    const idStr = String(req.params.id);
-    const numId = Number(idStr);
-    const isNumeric = !Number.isNaN(numId) && Number.isInteger(numId) && String(numId) === idStr;
+    const identifier = String(req.params.identifier);
+    const { reason: _reason } = req.body ?? {};
 
-    const existing = await prisma.order.findUnique({
-      where: isNumeric ? { id: numId } : { orderNumber: idStr },
+    const existingOrder = await prisma.order.findFirst({
+      where: {
+        OR: [
+          { orderNumber: identifier },
+          { id: isNaN(Number(identifier)) ? undefined : Number(identifier) },
+        ],
+      },
     });
 
-    if (!existing) {
+    if (!existingOrder) {
       return res.status(404).json({ message: "Order not found." });
     }
 
-    if (req.user && existing.userId && existing.userId !== req.user.id && req.user.role !== "ADMIN") {
+    if (req.user && existingOrder.userId && existingOrder.userId !== req.user.id && req.user.role !== "ADMIN") {
       return res.status(403).json({ message: "Unauthorized to cancel this order." });
     }
 
+    if (existingOrder.status === "DELIVERED") {
+      return res.status(400).json({ message: "Delivered orders cannot be cancelled." });
+    }
+
+    if (existingOrder.status === "SHIPPED") {
+      return res.status(400).json({ message: "Shipped orders cannot be cancelled. You can request a return after delivery." });
+    }
+
+    if (existingOrder.status === "CANCELLED") {
+      return res.status(400).json({ message: "Order is already cancelled." });
+    }
+
     const order = await prisma.order.update({
-      where: { id: existing.id },
+      where: { id: existingOrder.id },
       data: { status: "CANCELLED" },
     });
 
-    return res.json({ order });
+    return res.json({ success: true, order, message: "Order cancelled successfully." });
   } catch (error) {
     return res.status(500).json({ message: "Failed to cancel order." });
   }
@@ -328,7 +359,7 @@ export const verifyRazorpayPayment = async (req: AuthRequest, res: Response) => 
           paymentMethod: "RAZORPAY",
           paymentStatus: "PAID",
           paymentId: razorpay_payment_id,
-          status: "PROCESSING",
+          status: "PENDING",
           items: {
             create: orderItemsData,
           },
@@ -359,7 +390,7 @@ export const verifyRazorpayPayment = async (req: AuthRequest, res: Response) => 
         paymentMethod: "RAZORPAY",
         paymentStatus: "PAID",
         paymentId: razorpay_payment_id,
-        status: "PROCESSING",
+        status: "PENDING",
         createdAt: new Date().toISOString(),
         items: orderItemsData,
       };

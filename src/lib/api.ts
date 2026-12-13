@@ -1,6 +1,9 @@
-const API_BASE =
-  (import.meta.env["VITE_API_URL"] as string) ||
-  (typeof window !== "undefined" ? `${window.location.origin}/api` : "https://dhanalaxmi.trishaki.com/api");
+const API_BASE = import.meta.env.DEV
+  ? ((import.meta.env["VITE_API_URL"] as string) || "http://localhost:5001/api")
+  : ((import.meta.env["VITE_PROD_API_URL"] as string) ||
+     (import.meta.env["VITE_API_URL"] && !import.meta.env["VITE_API_URL"].includes("localhost")
+       ? import.meta.env["VITE_API_URL"]
+       : "https://dhanalaxmi-backend-production.up.railway.app/api"));
 
 export function getAuthToken(): string | null {
   try {
@@ -223,16 +226,17 @@ export const api = {
       }),
     getUserOrders: () => request<{ orders: any[] }>("/orders/user"),
     track: (identifier: string) => request<{ order: any }>(`/orders/track/${identifier}`),
+    cancelCustomer: (identifier: string, data?: { reason?: string }) =>
+      request<{ success: boolean; message: string; order: any }>(`/orders/${identifier}/cancel`, {
+        method: "PUT",
+        body: JSON.stringify(data || {}),
+      }),
     getAllAdmin: () => request<{ orders: any[] }>("/orders/admin/all"),
     getAnalytics: () => request<{ totalRevenue: number; totalOrders: number; averageOrderValue: number; chartData: any[] }>("/orders/admin/analytics"),
     updateAdmin: (id: string | number, data: any) =>
       request<{ message: string; order: any }>(`/orders/admin/${id}`, {
         method: "PUT",
         body: JSON.stringify(data),
-      }),
-    cancel: (id: string) =>
-      request<{ order: any }>(`/orders/${id}/cancel`, {
-        method: "PUT",
       }),
   },
   coupons: {

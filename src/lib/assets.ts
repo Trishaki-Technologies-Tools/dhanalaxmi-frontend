@@ -69,6 +69,8 @@ export const R2_LEGACY_ASSET_MAP: Record<string, string> = {
   "p-rings-6.jpg": "products/1787214345783-p-rings-6.jpg",
 };
 
+const LEGACY_R2_PREFIX_RE = /^https?:\/\/pub-942d3ce481d44239b1d6082803b50b4c\.r2\.dev\//i;
+
 /** Resolve an explicit URL, R2 folder key, or legacy asset filename to a Cloudflare R2 URL. */
 export function resolveR2AssetUrl(
   raw: string | undefined | null,
@@ -76,6 +78,10 @@ export function resolveR2AssetUrl(
 ): string {
   if (!raw) return "";
   const trimmed = raw.trim().replace(/^["']|["']$/g, "");
+  if (LEGACY_R2_PREFIX_RE.test(trimmed)) {
+    const key = trimmed.replace(LEGACY_R2_PREFIX_RE, "");
+    return r2Asset(key);
+  }
   if (!trimmed || trimmed.startsWith("http://") || trimmed.startsWith("https://") || trimmed.startsWith("data:")) {
     return trimmed;
   }

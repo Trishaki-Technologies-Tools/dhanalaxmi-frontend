@@ -43,6 +43,7 @@ backend/r2-backup/
 local.env
 prod.env
 !.env.example
+!.env.production
 backend/.env
 backend/.env.*
 backend/*.env
