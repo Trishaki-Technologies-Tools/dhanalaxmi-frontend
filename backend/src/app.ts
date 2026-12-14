@@ -19,14 +19,16 @@ import reviewRoutes from "./routes/review.routes.js";
 
 const app = express();
 
-const defaultOrigins =
-  process.env.NODE_ENV === "production"
-    ? [
-        "https://dhanalaxmijewellerss.com",
-        "https://www.dhanalaxmijewellerss.com",
-        "https://admin.dhanalaxmijewellerss.com",
-      ]
-    : ["http://localhost:3000", "http://localhost:5173"];
+const isProduction =
+  process.env.NODE_ENV === "production" || process.env.APP_ENV === "production";
+
+const defaultOrigins = isProduction
+  ? [
+      "https://dhanalaxmijewellerss.com",
+      "https://www.dhanalaxmijewellerss.com",
+      "https://admin.dhanalaxmijewellerss.com",
+    ]
+  : ["http://localhost:3000", "http://localhost:5173"];
 
 const allowedOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(",").map((origin) => origin.trim()).filter(Boolean)
@@ -34,7 +36,7 @@ const allowedOrigins = process.env.CORS_ORIGIN
 
 app.use(
   cors({
-    origin: (origin, callback) => {
+    origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
       if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes("*")) {
         callback(null, true);
       } else {
