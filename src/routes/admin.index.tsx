@@ -76,7 +76,7 @@ function AdminDashboard() {
         <StatPill label="Awaiting delivery" value={String(pending)} hint="Not yet delivered" />
         <StatPill label="Customers" value={String(customers)} hint="Unique phone numbers" />
         <StatPill
-          label="Catalogue"
+          label="Products"
           value={String(products.length)}
           hint={`${categories.length} categories · ${banners.length} banners`}
         />

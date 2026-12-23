@@ -52,7 +52,7 @@ function AdminCategories() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.24em] text-maroon">Catalogue</p>
+          <p className="text-[10px] uppercase tracking-[0.24em] text-maroon">Product List</p>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl">Categories</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Categories drive shop filters, the mega menu and homepage sections.

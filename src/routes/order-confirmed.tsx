@@ -14,14 +14,14 @@ export const Route = createFileRoute("/order-confirmed")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Order Placed — Dhanalaxmi Jeweler's" },
+      { title: "Order Placed — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Your hallmarked 925 silver order is placed and will be dispatched with free insured shipping once confirmed.",
+          "Your hallmarked 925 silver order is placed and will be sent with free insured delivery once confirmed.",
       },
-      { property: "og:title", content: "Order Placed — Dhanalaxmi Jeweler's" },
-      { property: "og:description", content: "Thank you for shopping with Dhanalaxmi Jeweler's." },
+      { property: "og:title", content: "Order Placed — Dhanalaxmi Jewellers" },
+      { property: "og:description", content: "Thank you for shopping with Dhanalaxmi Jewellers." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -95,7 +95,7 @@ function OrderConfirmedPage() {
           to="/contact"
           className="rounded-full border border-maroon/30 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-maroon transition-colors hover:bg-maroon-soft"
         >
-          Contact concierge
+          Contact support
         </Link>
       </div>
     </div>

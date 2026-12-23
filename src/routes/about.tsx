@@ -7,16 +7,16 @@ const craftImage = r2Asset("website-assets/1787214307298-craft.jpg");
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "Our Legacy — Dhanalaxmi Jeweler's" },
+      { title: "About Us — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Three generations of South Indian silversmiths crafting hallmarked 925 sterling silver heirlooms since 1978.",
+          "Three generations of South Indian silver makers making BIS 925 hallmarked silver jewellery since 1978.",
       },
-      { property: "og:title", content: "Our Legacy — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "About Us — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "The story, craft and standards behind Dhanalaxmi Jeweler's silver.",
+        content: "The story, hand-work and purity promise behind Dhanalaxmi Jewellers silver.",
       },
     ],
   }),
@@ -24,9 +24,9 @@ export const Route = createFileRoute("/about")({
 });
 
 const pillars = [
-  ["Mission", "Make certified sterling silver the most trusted everyday luxury in India."],
-  ["Vision", "A silver heirloom in every Indian home, made ethically and priced honestly."],
-  ["Promise", "Transparent weights, hallmarked purity, lifetime polish and repair."],
+  ["Mission", "Make pure 925 hallmarked silver easy to buy and trust for every Indian family."],
+  ["Vision", "Pure silver in every Indian home, made with care and sold at an honest price."],
+  ["Promise", "Clear weight details, BIS hallmarked purity, and free lifetime polish and repair."],
 ];
 
 function AboutPage() {
@@ -35,14 +35,14 @@ function AboutPage() {
       <section className="mx-auto max-w-[88rem] px-6 py-24 lg:px-10">
         <SectionHeading
           eyebrow="Since 1978"
-          title="A family of silversmiths"
-          description="What began as a single workbench in Coimbatore is now an atelier of forty-two artisans — still guided by the same rule our grandfather set: never compromise the purity, never rush the polish."
+          title="A family of silver makers"
+          description="What started as a small shop workbench is now a team of 42 skilled silver makers — still following the same rule our grandfather set: never compromise on purity, and never rush the finishing."
           align="left"
         />
         <Reveal delay={0.1} className="mt-16 overflow-hidden rounded-[1.25rem]">
           <img
             src={craftImage}
-            alt="Artisan hand-setting a stone into silver jewelry"
+            alt="Silver maker carefully setting a stone into silver jewellery"
             loading="lazy"
             width={1400}
             height={1000}
@@ -65,13 +65,13 @@ function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-[88rem] px-6 py-24 lg:px-10">
-        <SectionHeading eyebrow="The Process" title="From wax to keepsake box" />
+        <SectionHeading eyebrow="How It Is Made" title="From design to gift box" />
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            ["Design", "In-house sketches informed by temple architecture."],
-            ["Casting", "Certified 925 grain, no recycled fillers."],
-            ["Finishing", "Hand filing, tumbling and rhodium sealing."],
-            ["Assay", "BIS hallmark, weight card and lifetime warranty."],
+            ["Design", "Our own designs inspired by traditional temple art."],
+            ["Casting", "Made from fresh 925 silver, no scrap metal mixed."],
+            ["Finishing", "Careful hand filing, cleaning and anti-tarnish polish."],
+            ["Purity Check", "BIS hallmark stamp, weight card and lifetime care support."],
           ].map(([t, c], i) => (
             <Reveal key={t} delay={i * 0.08} className="border-t border-border pt-6">
               <p className="font-price text-xl text-maroon">0{i + 1}</p>

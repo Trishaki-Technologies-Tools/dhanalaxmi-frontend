@@ -53,7 +53,7 @@ export function CartDrawer() {
                   <ShoppingBag className="size-6" />
                 </span>
                 <p className="text-sm text-muted-foreground">
-                  Your bag is empty. Explore hallmarked 925 silver crafted for everyday luxury.
+                  Your bag is empty. Check out our pure 925 hallmarked silver jewellery for daily wear and special occasions.
                 </p>
                 <Link
                   to="/shop"

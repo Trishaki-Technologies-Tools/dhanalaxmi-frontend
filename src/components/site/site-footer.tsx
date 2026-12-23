@@ -41,11 +41,11 @@ export function SiteFooter() {
               </div>
             </div>
             <p className="mt-4 text-[9px] font-semibold uppercase tracking-[0.42em] text-maroon/75">
-              Sterling silver since 1978
+              Pure 925 silver since 1978
             </p>
             <p className="mt-6 text-sm leading-relaxed text-maroon/80">
-              Three generations of silversmiths crafting hallmarked 925 heirlooms — polished by
-              hand, certified for life, delivered in signature keepsake boxes.
+              Making pure 925 hallmarked silver jewellery for three generations — hand-polished,
+              BIS certified for purity, and packed in special gift boxes.
             </p>
             <div className="mt-8 flex items-center gap-3">
               {[Instagram, Facebook, Youtube, MessageCircle].map((Icon, i) => (
@@ -101,7 +101,7 @@ export function SiteFooter() {
         <div className="mt-16 h-px w-full bg-maroon/15" />
 
         <div className="mt-10 flex flex-col gap-3 text-xs text-maroon/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Dhanalaxmi Jeweler&apos;s. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Dhanalaxmi Jewellers. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link to="/terms" className="hover:text-maroon hover:underline">
               Terms of Service

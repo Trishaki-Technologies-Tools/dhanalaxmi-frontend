@@ -17,16 +17,16 @@ export const Route = createFileRoute("/search")({
   validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
-      { title: "Search Silver Jewellery — Dhanalaxmi Jeweler's" },
+      { title: "Search Silver Jewellery — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Search the Dhanalaxmi Jeweler's catalogue of hallmarked 925 silver earrings, chains, kada, payal, rings and pendants with live filters.",
+          "Search Dhanalaxmi Jewellers products of BIS hallmarked 925 silver earrings, chains, kada, payal, rings and pendants with easy filters.",
       },
-      { property: "og:title", content: "Search Silver Jewellery — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Search Silver Jewellery — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Find hallmarked 925 silver pieces by name, category, occasion and price.",
+        content: "Find BIS hallmarked 925 silver items by name, category, occasion and price.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -233,7 +233,7 @@ function SearchPage() {
               <SearchIcon className="mx-auto size-6 text-maroon" />
               <h2 className="mt-4 font-display text-2xl">No matches</h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Try a different keyword or browse the full catalogue.
+                Try a different word or check all our silver products.
               </p>
               <Link
                 to="/shop"

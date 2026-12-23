@@ -9,16 +9,16 @@ import { useAuth, normalizePhone } from "@/lib/auth";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Sign In — Dhanalaxmi Jeweler's" },
+      { title: "Sign In — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Sign in with your phone number and OTP to track orders, manage wishlists and access exclusive previews at Dhanalaxmi Jeweler's.",
+          "Sign in with your mobile number and OTP to track orders, save favourites and shop easily at Dhanalaxmi Jewellers.",
       },
-      { property: "og:title", content: "Sign In — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Sign In — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Phone + OTP sign in for orders, wishlists and private silver previews.",
+        content: "Mobile number + OTP login for orders, wishlist and easy checkout.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

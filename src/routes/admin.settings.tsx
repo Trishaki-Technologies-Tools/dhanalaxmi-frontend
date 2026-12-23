@@ -134,15 +134,15 @@ function AdminSettings() {
             variant="danger"
             onClick={() => {
               resetCatalog();
-              toast.success("Catalogue reset to defaults");
+              toast.success("Product list reset to defaults");
             }}
           >
-            Reset catalogue to defaults
+            Reset to defaults
           </AdminButton>
         </div>
       </Panel>
 
-      <Panel title="Admin credentials">
+      <Panel title="Admin login details">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Admin email" value={nextEmail} onChange={setNextEmail} />
           <Field
@@ -163,13 +163,13 @@ function AdminSettings() {
               try {
                 await updateCredentials(nextEmail.trim(), nextPassword || undefined);
                 setNextPassword("");
-                toast.success("Credentials updated in MySQL");
+                toast.success("Login details updated in MySQL");
               } catch (err: any) {
-                toast.error(err?.message || "Failed to update credentials");
+                toast.error(err?.message || "Failed to update login details");
               }
             }}
           >
-            Update credentials
+            Update login details
           </AdminButton>
         </div>
       </Panel>

@@ -58,18 +58,18 @@ export type Category = {
 };
 
 export const categories: Category[] = [
-  { slug: "rings", name: "Silver Rings", tagline: "Hand-finished bands", image: rings },
-  { slug: "chains", name: "Silver Chains", tagline: "Everyday heirlooms", image: chains },
-  { slug: "bracelets", name: "Bracelets", tagline: "Sculpted for the wrist", image: bracelets },
-  { slug: "kada", name: "Kada", tagline: "Solid silver strength", image: pKada1 },
-  { slug: "payal", name: "Payal", tagline: "Anklets that sing", image: pPayal1 },
-  { slug: "anklets", name: "Anklets", tagline: "Quiet movement", image: bracelets },
-  { slug: "pendants", name: "Pendants", tagline: "Signature motifs", image: pendants },
-  { slug: "earrings", name: "Earrings", tagline: "Light and luminous", image: earrings },
-  { slug: "idols", name: "Silver Idols", tagline: "Devotion in 92.5", image: idols },
-  { slug: "gifting", name: "Gift Collection", tagline: "Wrapped by hand", image: pendants },
-  { slug: "temple", name: "Temple Collection", tagline: "Heritage forms", image: idols },
-  { slug: "wedding", name: "Wedding Collection", tagline: "For the vows", image: rings },
+  { slug: "rings", name: "Silver Rings", tagline: "Handmade silver rings", image: rings },
+  { slug: "chains", name: "Silver Chains", tagline: "Daily wear silver chains", image: chains },
+  { slug: "bracelets", name: "Bracelets", tagline: "Made for your wrist", image: bracelets },
+  { slug: "kada", name: "Kada", tagline: "Strong pure silver", image: pKada1 },
+  { slug: "payal", name: "Payal", tagline: "Traditional silver payal", image: pPayal1 },
+  { slug: "anklets", name: "Anklets", tagline: "Light & easy to wear", image: bracelets },
+  { slug: "pendants", name: "Pendants", tagline: "Everyday & festive designs", image: pendants },
+  { slug: "earrings", name: "Earrings", tagline: "Light & bright shine", image: earrings },
+  { slug: "idols", name: "Silver Idols", tagline: "Puja & god idols", image: idols },
+  { slug: "gifting", name: "Gift Collection", tagline: "Gift-packed with care", image: pendants },
+  { slug: "temple", name: "Temple Collection", tagline: "Traditional temple style", image: idols },
+  { slug: "wedding", name: "Wedding Collection", tagline: "For weddings & special days", image: rings },
 ];
 
 export type Product = {
@@ -158,16 +158,16 @@ export const products: Product[] = base.map(
     makingCharges: Math.floor(Math.random() * 21) + 40,
     image,
     weight,
-    metal: "925 Sterling Silver",
+    metal: "925 Pure Silver",
     occasion,
-    collection: occasion === "Temple" ? "Temple" : occasion === "Wedding" ? "Wedding" : "Signature",
+    collection: occasion === "Temple" ? "Temple" : occasion === "Wedding" ? "Wedding" : "Classic",
     badge,
     rating: 4.6 + ((i % 4) * 0.1),
     reviews: 38 + i * 17,
     stock: i % 7 === 0 ? 3 : 24,
     popularity: 100 - i * 4,
     description:
-      "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages, this piece is finished with a rhodium seal that resists tarnish and keeps its mirror lustre for years.",
+      "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps with an anti-tarnish finish that keeps its bright shine for years.",
   }),
 );
 

@@ -7,8 +7,8 @@ import { useAdmin } from "@/lib/admin";
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
     meta: [
-      { title: "Admin Sign In — Dhanalaxmi Jeweler's" },
-      { name: "description", content: "Secure sign in for the Dhanalaxmi Jeweler's admin console." },
+      { title: "Admin Sign In — Dhanalaxmi Jewellers" },
+      { name: "description", content: "Safe sign in for the Dhanalaxmi Jewellers admin panel." },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -29,24 +29,23 @@ function AdminLoginPage() {
       navigate({ to: "/admin", replace: true });
       return;
     }
-    setError("Those credentials don't match an admin account.");
+    setError("Email or password does not match an admin account.");
   };
 
   return (
     <div className="grid min-h-screen bg-maroon-deep lg:grid-cols-[1.05fr_1fr]">
       <div className="relative hidden flex-col justify-between p-12 text-primary-foreground lg:flex">
-        <p className="font-display text-2xl">Dhanalaxmi Jeweler's</p>
+        <p className="font-display text-2xl">Dhanalaxmi Jewellers</p>
         <div>
-          <p className="text-[11px] uppercase tracking-[0.3em] opacity-70">Admin Console</p>
+          <p className="text-[11px] uppercase tracking-[0.3em] opacity-70">Admin Panel</p>
           <h1 className="mt-4 max-w-md font-display text-5xl leading-[1.05]">
-            Manage every gram of the house.
+            Manage your whole shop easily.
           </h1>
           <p className="mt-5 max-w-sm text-sm opacity-80">
-            Catalogue, categories, landing-page banners, promotions, orders and customers — all from
-            one console.
+            Products, categories, homepage banners, offers, orders and customers — all in one place.
           </p>
         </div>
-        <p className="text-xs opacity-60">Authorised personnel only</p>
+        <p className="text-xs opacity-60">Only for shop admin</p>
       </div>
 
       <div className="flex items-center justify-center bg-background px-6 py-14">
@@ -62,7 +61,7 @@ function AdminLoginPage() {
           </span>
           <h2 className="mt-5 font-display text-3xl">Admin sign in</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Enter your admin credentials to open the dashboard.
+            Enter your admin email and password to open the dashboard.
           </p>
 
           <label className="mt-7 block">

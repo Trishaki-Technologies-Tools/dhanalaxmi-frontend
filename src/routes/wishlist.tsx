@@ -10,8 +10,8 @@ import { motion } from "framer-motion";
 export const Route = createFileRoute("/wishlist")({
   head: () => ({
     meta: [
-      { title: "My Wishlist — Dhanalaxmi Jeweler's" },
-      { name: "description", content: "View your saved luxury silver pieces." },
+      { title: "My Wishlist — Dhanalaxmi Jewellers" },
+      { name: "description", content: "View your saved 925 pure silver jewellery items." },
     ],
   }),
   component: WishlistPage,
@@ -77,7 +77,7 @@ function WishlistPage() {
             to="/shop"
             className="mt-8 rounded-full bg-primary px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-colors hover:bg-maroon-deep"
           >
-            Explore collections
+            Browse products
           </Link>
         </motion.div>
       ) : (

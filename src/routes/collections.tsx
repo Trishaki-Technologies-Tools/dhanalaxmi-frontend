@@ -6,16 +6,16 @@ import { Reveal, SectionHeading } from "@/components/site/reveal";
 export const Route = createFileRoute("/collections")({
   head: () => ({
     meta: [
-      { title: "Silver Collections — Dhanalaxmi Jeweler's" },
+      { title: "Silver Collections — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Explore curated 925 silver collections: rings, chains, anklets, pendants, temple idols, wedding and gifting edits.",
+          "Browse our 925 silver collections: rings, chains, payal, pendants, god idols, wedding and gift items.",
       },
-      { property: "og:title", content: "Silver Collections — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Silver Collections — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Ten curated edits of hallmarked sterling silver jewelry.",
+        content: "Collections of BIS hallmarked 925 pure silver jewellery.",
       },
     ],
   }),
@@ -28,8 +28,8 @@ function CollectionsPage() {
     <div className="mx-auto max-w-[88rem] px-6 py-24 lg:px-10">
       <SectionHeading
         eyebrow="Collections"
-        title="Ten edits, one standard of purity"
-        description="Each collection is designed as a family — shared motifs, shared finish, endlessly stackable."
+        title="Pure 925 silver for every occasion"
+        description="Every collection has matching designs, fine finishing, and easy pairing."
       />
       <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((c, i) => (

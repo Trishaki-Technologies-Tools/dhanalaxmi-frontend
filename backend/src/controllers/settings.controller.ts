@@ -2,8 +2,8 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma.js";
 
 const DEFAULT_STORE_SETTINGS = {
-  brandName: "Dhanalaxmi Jeweler's",
-  announcement: "Free insured shipping · Hallmarked 925 · Lifetime polish",
+  brandName: "Dhanalaxmi Jewellers",
+  announcement: "Free insured delivery · BIS Hallmarked 925 · Lifetime polish",
   supportPhone: "+91 98765 43210",
   supportEmail: "care@dhanalaxmijewelers.com",
   codFee: 100,

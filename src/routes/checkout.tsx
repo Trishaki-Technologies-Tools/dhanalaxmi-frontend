@@ -24,16 +24,16 @@ import { loadRazorpayScript, type RazorpayOptions, type RazorpayResponse } from 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Secure Checkout — Dhanalaxmi Jeweler's" },
+      { title: "Safe Checkout — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Complete your order of hallmarked 925 silver jewelry with free insured shipping and secure payment.",
+          "Complete your order of BIS hallmarked 925 pure silver jewellery with free insured delivery and safe payment.",
       },
-      { property: "og:title", content: "Secure Checkout — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Safe Checkout — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Shipping details, payment and order review in one elegant step.",
+        content: "Delivery address, payment and order summary in one simple step.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -110,13 +110,13 @@ function CheckoutPage() {
         <p className="text-eyebrow text-maroon">Checkout</p>
         <h1 className="mt-3 font-display text-4xl">Your bag is empty</h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Add a hallmarked 925 silver piece to continue to secure checkout.
+          Add a 925 hallmarked silver piece to continue to checkout.
         </p>
         <Link
           to="/shop"
           className="mt-8 inline-block rounded-full bg-primary px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-foreground transition-colors hover:bg-maroon-deep"
         >
-          Explore the collection
+          See all products
         </Link>
       </div>
     );
@@ -222,8 +222,8 @@ function CheckoutPage() {
         key: razorpayKey,
         amount: rzpRes.amount,
         currency: rzpRes.currency || "INR",
-        name: "Dhanalaxmi Jeweler's",
-        description: "Hallmarked 925 Pure Silver",
+        name: "Dhanalaxmi Jewellers",
+        description: "BIS Hallmarked 925 Pure Silver",
         order_id: rzpRes.orderId,
         prefill: {
           name,
@@ -288,7 +288,7 @@ function CheckoutPage() {
             });
           } catch (verifyErr: any) {
             console.error("Verification error:", verifyErr);
-            toast.error(verifyErr.message || "Payment verification failed. If payment was deducted, please contact concierge.");
+            toast.error(verifyErr.message || "Payment check failed. If money was cut, please call our customer support.");
           } finally {
             setProcessing(false);
           }
@@ -308,11 +308,11 @@ function CheckoutPage() {
     <div className="mx-auto max-w-[88rem] px-6 py-20 lg:px-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-eyebrow text-maroon">Secure checkout</p>
+          <p className="text-eyebrow text-maroon">Safe checkout</p>
           <h1 className="mt-2 font-display text-4xl sm:text-5xl">Complete your order</h1>
         </div>
         <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          <Lock className="size-3.5 text-maroon" /> 256-bit encrypted
+          <Lock className="size-3.5 text-maroon" /> Safe & encrypted
         </p>
       </div>
 
@@ -422,7 +422,7 @@ function CheckoutPage() {
               <div className="mt-6 rounded-2xl border border-border bg-background p-5 text-sm text-muted-foreground">
                 <p className="font-medium text-foreground">Cash on Delivery</p>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
-                  Pay securely with cash or UPI directly when your insured parcel arrives at your doorstep. A ₹100 handling fee applies.
+                  Pay by cash or UPI when your insured parcel arrives at your home. A ₹100 cash handling charge applies.
                 </p>
               </div>
             ) : null}

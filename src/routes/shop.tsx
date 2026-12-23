@@ -16,16 +16,16 @@ export const Route = createFileRoute("/shop")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: "Shop 925 Silver Jewelry — Dhanalaxmi Jeweler's" },
+      { title: "Shop 925 Silver Jewellery — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Shop hallmarked 925 sterling silver jewelry with filters for price, weight, category, occasion and collection.",
+          "Shop BIS hallmarked 925 pure silver jewellery with filters for price, weight, category, occasion and collection.",
       },
-      { property: "og:title", content: "Shop 925 Silver Jewelry — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Shop 925 Silver Jewellery — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Filter by price, weight, occasion and collection across our silver catalogue.",
+        content: "Filter by price, weight, occasion and collection across all our silver products.",
       },
     ],
   }),
@@ -85,11 +85,11 @@ function ShopPage() {
       <Reveal>
         <p className="text-eyebrow">Shop</p>
         <h1 className="mt-4 text-5xl leading-tight sm:text-6xl">
-          {activeCategory ? activeCategory.name : "The Silver Catalogue"}
+          {activeCategory ? activeCategory.name : "All Silver Jewellery"}
         </h1>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <p className="max-w-xl text-sm text-muted-foreground">
-            {visible.length} hallmarked pieces · transparent weights · lifetime polish included
+            {visible.length} hallmarked pieces · clear weight details · free lifetime polish included
           </p>
           {activeCategory && (
             <Link
@@ -153,8 +153,8 @@ function ShopPage() {
           </FilterGroup>
 
           <FilterGroup title="Metal">
-            <p className="text-sm text-muted-foreground">925 Sterling Silver</p>
-            <p className="text-sm text-muted-foreground">Rhodium Sealed</p>
+            <p className="text-sm text-muted-foreground">925 Pure Silver</p>
+            <p className="text-sm text-muted-foreground">Anti-Tarnish Finish</p>
           </FilterGroup>
         </aside>
 

@@ -35,8 +35,8 @@ export const Route = createFileRoute("/product/$slug")({
       return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex" }] };
     }
     const { product } = loaderData;
-    const title = `${product.name} — Dhanalaxmi Jeweler's`;
-    const description = `${product.name} in 925 hallmarked sterling silver · ${product.weight}g · ${formatINR(product.price)}.`;
+    const title = `${product.name} — Dhanalaxmi Jewellers`;
+    const description = `${product.name} in 925 BIS hallmarked pure silver · ${product.weight}g · ${formatINR(product.price)}.`;
     return {
       meta: [
         { title },
@@ -146,7 +146,7 @@ function ProductPage() {
               </span>
             </div>
             <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Inclusive of all taxes · Free insured shipping
+              Inclusive of all taxes · Free insured delivery
             </p>
 
             <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
@@ -187,10 +187,10 @@ function ProductPage() {
               {[
                 ["Metal", product.metal],
                 ["Net weight", `${product.weight} g`],
-                ["Hallmark", "BIS 925 assayed"],
+                ["Hallmark", "BIS 925 tested"],
                 ["Occasion", product.occasion],
                 ["Collection", product.collection],
-                ["Delivery", "3–5 business days"],
+                ["Delivery", "3–5 working days"],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -204,10 +204,10 @@ function ProductPage() {
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
                 [BadgeCheck, "Hallmark certificate included"],
-                [Truck, "Insured, tracked shipping"],
+                [Truck, "Insured, tracked delivery"],
                 [RefreshCw, "15-day easy returns"],
-                [Scale, "Transparent weight card"],
-                [ShieldCheck, "Lifetime polish & repair"],
+                [Scale, "Clear weight card"],
+                [ShieldCheck, "Free lifetime polish & repair"],
               ].map(([Icon, label], i) => {
                 const I = Icon as typeof BadgeCheck;
                 return (
@@ -222,9 +222,8 @@ function ProductPage() {
             <div className="mt-10 rounded-[1.25rem] bg-secondary p-7">
               <p className="text-eyebrow">Care instructions</p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Store in the pouch provided, away from perfume and moisture. Wipe with the
-                included polish cloth after wear. Bring it in annually for a complimentary
-                professional polish.
+                Keep it in the pouch given, away from perfume and water. Wipe gently with the
+                cleaning cloth after wear. Bring it to us once a year for free professional polishing.
               </p>
             </div>
           </div>

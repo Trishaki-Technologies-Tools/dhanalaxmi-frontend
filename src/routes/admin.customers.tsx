@@ -149,7 +149,7 @@ function AdminCustomers() {
         <p className="text-[10px] uppercase tracking-[0.24em] text-maroon">Relationships</p>
         <h1 className="mt-2 font-display text-3xl sm:text-4xl">Customers</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          All registered accounts & patrons across the store.
+          All registered accounts & customers across the store.
         </p>
       </div>
 

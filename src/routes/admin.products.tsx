@@ -34,7 +34,7 @@ function emptyProduct(categorySlug: string, categoryLabel: string): Product {
     makingCharges: 0,
     image: "",
     weight: 0,
-    metal: "925 Sterling Silver",
+    metal: "925 Pure Silver",
     occasion: "",
     collection: "",
     rating: 5,
@@ -187,7 +187,7 @@ function AdminProducts() {
         "50",
         "12",
         '"ring-01.jpg"',
-        '"Handcrafted in pure 925 hallmarked sterling silver with diamond-cut facets for dazzling brilliance."',
+        '"Handmade in pure 925 hallmarked silver with neat diamond-cut finishing for bright shine."',
         '"Wedding"',
         '"Trending"',
       ].join(","),
@@ -198,7 +198,7 @@ function AdminProducts() {
         "45",
         "8",
         '"kada-01.jpg"',
-        '"Solid 925 sterling silver kada featuring traditional hand-carved motifs and premium mirror polish."',
+        '"Solid 925 pure silver kada with traditional hand design and bright mirror polish."',
         '"Everyday"',
         '"Most Loved"',
       ].join(","),
@@ -209,7 +209,7 @@ function AdminProducts() {
         "55",
         "15",
         '"payal-01.jpg"',
-        '"Traditional hallmarked sterling silver anklet with melodious bells, finished for festive grace."',
+        '"Traditional 925 hallmarked silver payal with sweet-sounding bells, great for festivals."',
         '"Festive"',
         '"New"',
       ].join(","),
@@ -220,7 +220,7 @@ function AdminProducts() {
         "40",
         "10",
         '"chain-01.jpg"',
-        '"Pure 925 sterling silver chain with interlocked link structure and reinforced clasp for everyday wear."',
+        '"Pure 925 silver chain with strong links and safe lock for daily wear."',
         '"Everyday"',
         '""',
       ].join(","),
@@ -410,7 +410,7 @@ function AdminProducts() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.24em] text-maroon">Catalogue</p>
+          <p className="text-[10px] uppercase tracking-[0.24em] text-maroon">Product List</p>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl">Products</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {products.length} pieces live on the storefront.

@@ -28,7 +28,7 @@ export function AuthLayout({
         >
           <img
             src={editorialPortrait}
-            alt="Model wearing Dhanalaxmi sterling silver jewelry"
+            alt="Model wearing Dhanalaxmi 925 pure silver jewellery"
             className="absolute inset-0 size-full object-cover"
             width={960}
             height={1280}
@@ -40,12 +40,12 @@ export function AuthLayout({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.35, ease }}
             >
-              <p className="text-[10px] uppercase tracking-[0.3em] text-silver">Dhanalaxmi Jeweler&apos;s</p>
+              <p className="text-[10px] uppercase tracking-[0.3em] text-silver">Dhanalaxmi Jewellers</p>
               <p className="mt-3 max-w-sm font-display text-3xl leading-tight">
-                Sterling silver, certified for life.
+                Pure 925 silver, certified for life.
               </p>
               <p className="mt-3 max-w-sm text-[13px] leading-relaxed opacity-70">
-                Every piece is BIS hallmarked, hand-polished across fourteen stations, and delivered in a signature keepsake box.
+                Every piece is BIS hallmarked, carefully hand-polished, and delivered in a nice gift box.
               </p>
             </motion.div>
           </div>
@@ -65,7 +65,7 @@ export function AuthLayout({
             <Link to="/" className="mb-6 inline-flex flex-col leading-none">
               <span className="font-display text-xl tracking-[0.02em]">Dhanalaxmi</span>
               <span className="mt-1 text-[9px] uppercase tracking-[0.42em] text-muted-foreground">
-                Jeweler&apos;s · 925
+                Jewellers · 925
               </span>
             </Link>
 

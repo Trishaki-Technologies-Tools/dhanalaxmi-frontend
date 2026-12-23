@@ -9,15 +9,15 @@ import { useAuth } from "@/lib/auth";
 export const Route = createFileRoute("/signup")({
   head: () => ({
     meta: [
-      { title: "Create Account — Dhanalaxmi Jeweler's" },
+      { title: "Create Account — Dhanalaxmi Jewellers" },
       {
         name: "description",
-        content: "Join Dhanalaxmi Jeweler's with your mobile number and OTP for saved wishlists, express checkout and lifetime silver care.",
+        content: "Join Dhanalaxmi Jewellers with your mobile number and OTP for saved wishlist, fast checkout and free lifetime silver care.",
       },
-      { property: "og:title", content: "Create Account — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Create Account — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Instant mobile OTP account creation for Dhanalaxmi Jeweler's hallmarked silver heirlooms.",
+        content: "Quick mobile OTP signup for Dhanalaxmi Jewellers pure 925 silver jewellery.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -180,9 +180,9 @@ function SignupPage() {
   };
 
   return (
-    <AuthLayout
+      <AuthLayout
       title="Create account"
-      subtitle="Join Dhanalaxmi Jeweler's — verified instantly via SMS. No passwords to remember."
+      subtitle="Join Dhanalaxmi Jewellers — quick SMS OTP login. No password needed."
     >
       <AnimatePresence mode="wait">
         {step === "info" ? (

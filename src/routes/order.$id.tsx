@@ -252,7 +252,7 @@ function OrderDetailPage() {
             {order.request ? (
               <p className="mt-4 rounded-2xl border border-maroon/30 bg-maroon-soft p-5 text-sm text-maroon">
                 {order.request.type === "return" ? "Return" : "Exchange"} requested on{" "}
-                {formatTime(order.request.at)} · {order.request.reason}. Our concierge will call you
+                {formatTime(order.request.at)} · {order.request.reason}. Our support team will call you
                 to arrange free insured pickup.
               </p>
             ) : null}
@@ -410,7 +410,7 @@ function OrderDetailPage() {
                 <dd className="font-price">{formatINR(subtotal)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted-foreground">Insured shipping</dt>
+                <dt className="text-muted-foreground">Insured delivery</dt>
                 <dd className="text-maroon">Free</dd>
               </div>
               {codFee > 0 ? (

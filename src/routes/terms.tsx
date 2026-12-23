@@ -5,16 +5,16 @@ import { Reveal, SectionHeading } from "@/components/site/reveal";
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [
-      { title: "Terms of Service — Dhanalaxmi Jeweler's" },
+      { title: "Terms of Service — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Terms and conditions for purchasing BIS hallmarked 925 sterling silver jewelry from Shree Dhanlaxmi Jewellers.",
+          "Terms and conditions for buying BIS hallmarked 925 pure silver jewellery from Shree Dhanlaxmi Jewellers.",
       },
-      { property: "og:title", content: "Terms of Service — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Terms of Service — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Our customer charter, purity guarantees, shipping policies, and service terms.",
+        content: "Our customer promise, silver purity rules, delivery policy, and service terms.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -25,39 +25,39 @@ export const Route = createFileRoute("/terms")({
 const sections = [
   {
     icon: ShieldCheck,
-    title: "1. BIS 925 Hallmarking & Silver Purity Guarantee",
+    title: "1. BIS 925 Hallmarking & Silver Purity Promise",
     content:
-      "Every piece of jewelry crafted and sold by Shree Dhanlaxmi Jewellers is guaranteed 92.5% sterling silver purity, carrying the mandatory Bureau of Indian Standards (BIS) hallmark and maker's stamp. Each order is accompanied by a certificate of authenticity and a transparent itemized tax invoice stating exact gross and net silver weight.",
+      "Every jewellery piece made and sold by Shree Dhanlaxmi Jewellers is guaranteed 92.5% pure silver, with the official Bureau of Indian Standards (BIS) hallmark and maker's stamp. Every order comes with a purity certificate and a clear GST bill showing exact gross and net silver weight.",
   },
   {
     icon: Sparkles,
-    title: "2. Lifetime Complimentary Polish & Care",
+    title: "2. Free Lifetime Polish & Cleaning",
     content:
-      "Silver naturally undergoes oxidation when exposed to air and moisture. We provide lifetime complimentary professional sonic cleaning and hand polishing for all original Dhanalaxmi Jewellers creations. Customers may bring their pieces to our Belagavi boutique or courier them to our service atelier (courier transit charges apply).",
+      "Silver naturally becomes slightly dull over time when exposed to air and moisture. We give free lifetime machine cleaning and hand polishing for all genuine Dhanalaxmi Jewellers items. You can bring your jewellery to our Belagavi shop or send it by courier to our shop (courier delivery charges apply).",
   },
   {
     icon: Truck,
-    title: "3. Fully Insured Pan-India Transit",
+    title: "3. Safe Insured Delivery Across India",
     content:
-      "All online orders are dispatched in tamper-evident, sealed tamper-proof security packaging with comprehensive door-to-door transit insurance. Once dispatched, tracking details are sent via SMS. In the rare event of transit damage or package loss, Shree Dhanlaxmi Jewellers will provide an expedited replacement or a 100% full refund.",
+      "All online orders are packed in sealed, tamper-proof boxes with full door-to-door delivery insurance. Once sent, you will receive tracking details by SMS. In the rare case a parcel is lost or damaged in delivery, Shree Dhanlaxmi Jewellers will send a quick replacement or give a 100% full refund.",
   },
   {
     icon: RefreshCw,
     title: "4. 7-Day Easy Exchange Policy",
     content:
-      "We offer a 7-day exchange window from the date of delivery for unworn, unaltered items in their original condition with security tags and authentication certificates intact. Custom engravings, personalized nameplates, and made-to-order bespoke articles are final sale.",
+      "We give a 7-day exchange option from the delivery date for unused items in original condition with price tags and purity certificates kept intact. Custom name engravings and made-to-order custom items cannot be returned or exchanged.",
   },
   {
     icon: Scale,
-    title: "5. Transparent Daily Silver Pricing",
+    title: "5. Clear Daily Silver Rates",
     content:
-      "All product prices reflect live prevailing silver bullion rates combined with artisan making charges and applicable GST. Prices are locked at the exact moment of order placement and will not fluctuate retroactively.",
+      "All product prices follow daily silver market rates along with making charges and GST. Once you place an order, your price is fixed and will not change later.",
   },
   {
     icon: PhoneCall,
-    title: "6. Mobile OTP Authentication & Account Integrity",
+    title: "6. Mobile OTP Login & Account Safety",
     content:
-      "To safeguard customer security and prevent unauthorized access, accounts are tied to your verified mobile number via SMS OTP. Customers are responsible for safeguarding device access. We will never ask for your banking passwords or OTP over phone calls or messages.",
+      "For your safety, your account is linked to your mobile number using SMS OTP login. Please keep your phone safe. Our team will never call or message asking for your bank password or OTP.",
   },
 ];
 
@@ -66,14 +66,14 @@ function TermsPage() {
     <div className="py-12 sm:py-20">
       <div className="mx-auto max-w-[88rem] px-6 lg:px-10">
         <SectionHeading
-          eyebrow="Legal & Customer Charter"
+          eyebrow="Rules & Customer Promise"
           title="Terms of Service"
-          description="Clear, transparent terms grounded in four decades of trusted silversmithing and hallmarked craftsmanship."
+          description="Simple, clear rules built on over 40 years of honest silver making and BIS hallmarked jewellery."
           align="left"
         />
 
         <div className="mt-6 text-xs text-muted-foreground">
-          <span>Last revised: September 2026</span> · <span>Applicable to all online & showroom orders</span>
+          <span>Last updated: September 2026</span> · <span>Valid for all online & shop orders</span>
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -92,32 +92,32 @@ function TermsPage() {
           ))}
         </div>
 
-        {/* Contact & Boutique Details Banner */}
+        {/* Contact & Showroom Details Banner */}
         <Reveal delay={0.4} className="mt-16">
           <div className="rounded-3xl border border-maroon/25 bg-[#F6D7B0]/30 p-8 sm:p-12 text-foreground">
             <div className="max-w-2xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-maroon">
-                Showroom & Concierge
+                Shop & Customer Support
               </span>
               <h3 className="mt-2 font-display text-2xl font-semibold">
                 Have questions about our terms or custom orders?
               </h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                Visit our showroom at Shree Dhanlaxmi Jewellers, Kirloskar Road, Belagavi, Karnataka 590001,
-                or reach our personal jewelry concierge at <strong className="text-foreground">+91 99026 86326</strong>.
+                Visit our shop at Shree Dhanlaxmi Jewellers, Kirloskar Road, Belagavi, Karnataka 590001,
+                or call our customer support team at <strong className="text-foreground">+91 99026 86326</strong>.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
                 <Link
                   to="/contact"
                   className="rounded-full bg-primary px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground hover:bg-maroon-deep transition-colors"
                 >
-                  Contact Concierge
+                  Contact Support
                 </Link>
                 <Link
                   to="/shop"
                   className="rounded-full border border-maroon/40 bg-background/80 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-maroon hover:bg-maroon hover:text-white transition-colors"
                 >
-                  Explore Collections
+                  View All Products
                 </Link>
               </div>
             </div>

@@ -21,11 +21,11 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin Console — Dhanalaxmi Jeweler's" },
+      { title: "Admin Panel — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Internal admin console for managing the Dhanalaxmi Jeweler's catalogue, banners, orders and customers.",
+          "Internal admin panel for managing Dhanalaxmi Jewellers products, banners, orders and customers.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],

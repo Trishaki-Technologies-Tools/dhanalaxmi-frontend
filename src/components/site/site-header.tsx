@@ -24,10 +24,10 @@ import { r2Asset } from "@/lib/assets";
 const logo = r2Asset("website-assets/navbar-logo.webp");
 
 const announcements = [
-  "Complimentary insured shipping across India",
-  "925 BIS hallmarked sterling silver",
-  "15-day easy returns & lifetime polish",
-  "Concierge support · +91 98765 43210",
+  "Free insured delivery across India",
+  "925 BIS hallmarked pure silver",
+  "15-day easy returns & free lifetime polish",
+  "Customer support · +91 98765 43210",
 ];
 
 const nav = [
@@ -310,7 +310,7 @@ export function SiteHeader() {
                   </ul>
                 </div>
                 <div>
-                  <p className="text-eyebrow">Curated edits</p>
+                  <p className="text-eyebrow">Special collections</p>
                   <ul className="mt-6 grid grid-cols-2 gap-3 text-sm">
                     {categories.slice(6).map((c) => (
                       <li key={c.slug}>
@@ -335,7 +335,7 @@ export function SiteHeader() {
                   />
                   <div className="p-5">
                     <p className="text-eyebrow">Featured</p>
-                    <p className="mt-2 text-lg">The Wedding Vault</p>
+                    <p className="mt-2 text-lg">Wedding Collection</p>
                   </div>
                 </Link>
               </div>

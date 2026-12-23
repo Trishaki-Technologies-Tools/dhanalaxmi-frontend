@@ -6,16 +6,16 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact & Boutique — Dhanalaxmi Jeweler's" },
+      { title: "Contact & Shop — Dhanalaxmi Jewellers" },
       {
         name: "description",
         content:
-          "Visit our Coimbatore boutique or reach our silver concierge by phone, WhatsApp or email for commissions and gifting.",
+          "Visit our shop or reach our support team by phone, WhatsApp or email for custom orders and bulk gifting.",
       },
-      { property: "og:title", content: "Contact & Boutique — Dhanalaxmi Jeweler's" },
+      { property: "og:title", content: "Contact & Shop — Dhanalaxmi Jewellers" },
       {
         property: "og:description",
-        content: "Boutique address, hours and concierge contacts.",
+        content: "Shop address, timings and support contact details.",
       },
     ],
   }),
@@ -23,10 +23,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 const details = [
-  { Icon: MapPin, title: "Boutique", copy: "18 Raja Street, RS Puram, Coimbatore 641002" },
+  { Icon: MapPin, title: "Shop", copy: "18 Raja Street, RS Puram, Coimbatore 641002" },
   { Icon: Phone, title: "Phone", copy: "+91 98765 43210" },
   { Icon: Mail, title: "Email", copy: "care@dhanalaxmijewelers.in" },
-  { Icon: Clock, title: "Hours", copy: "Mon–Sat · 10:00 to 20:00 IST" },
+  { Icon: Clock, title: "Timings", copy: "Mon–Sat · 10:00 AM to 8:00 PM IST" },
 ];
 
 function ContactPage() {
@@ -34,8 +34,8 @@ function ContactPage() {
     <div className="mx-auto max-w-[88rem] px-6 py-24 lg:px-10">
       <SectionHeading
         eyebrow="Contact"
-        title="Speak with our silver concierge"
-        description="Commissions, engraving, bulk gifting or a simple sizing question — we answer within one business day."
+        title="Talk to our support team"
+        description="Custom orders, name engraving, bulk gifting or size doubts — we reply within one working day."
         align="left"
       />
 
@@ -45,7 +45,7 @@ function ContactPage() {
             className="luxe-card space-y-6 p-8 sm:p-12"
             onSubmit={(e) => {
               e.preventDefault();
-              toast.success("Thank you — our concierge will reply within one business day.");
+              toast.success("Thank you — our team will reply within one working day.");
               (e.target as HTMLFormElement).reset();
             }}
           >

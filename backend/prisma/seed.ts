@@ -3,15 +3,15 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 const categories = [
-  { slug: "rings", name: "Silver Rings", tagline: "Hand-finished bands" },
-  { slug: "chains", name: "Silver Chains", tagline: "Everyday heirlooms" },
-  { slug: "bracelets", name: "Bracelets", tagline: "Sculpted for the wrist" },
-  { slug: "kada", name: "Kada", tagline: "Solid silver strength" },
-  { slug: "payal", name: "Payal", tagline: "Anklets that sing" },
-  { slug: "anklets", name: "Anklets", tagline: "Quiet movement" },
-  { slug: "pendants", name: "Pendants", tagline: "Signature motifs" },
-  { slug: "earrings", name: "Earrings", tagline: "Light and luminous" },
-  { slug: "idols", name: "Silver Idols", tagline: "Devotion in 92.5" },
+  { slug: "rings", name: "Silver Rings", tagline: "Handmade silver rings" },
+  { slug: "chains", name: "Silver Chains", tagline: "Daily wear silver chains" },
+  { slug: "bracelets", name: "Bracelets", tagline: "Made for your wrist" },
+  { slug: "kada", name: "Kada", tagline: "Strong pure silver" },
+  { slug: "payal", name: "Payal", tagline: "Traditional silver payal" },
+  { slug: "anklets", name: "Anklets", tagline: "Light & easy to wear" },
+  { slug: "pendants", name: "Pendants", tagline: "Everyday & festive designs" },
+  { slug: "earrings", name: "Earrings", tagline: "Light & bright shine" },
+  { slug: "idols", name: "Silver Idols", tagline: "Puja & god idols" },
 ];
 
 const R2_PUBLIC_URL = (
@@ -29,9 +29,9 @@ const products = [
     image: `${R2_PUBLIC_URL}/products/1787214313478-p-bracelets-1.jpg`,
     weight: 14.8,
     occasion: "Everyday",
-    collection: "Signature",
+    collection: "Classic",
     badge: "Most Loved",
-    description: "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages.",
+    description: "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps.",
   },
   {
     name: "Aarohi Eternity Band",
@@ -45,7 +45,7 @@ const products = [
     occasion: "Wedding",
     collection: "Wedding",
     badge: "Most Loved",
-    description: "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages.",
+    description: "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps.",
   },
   {
     name: "Kanaka Link Chain",
@@ -57,9 +57,9 @@ const products = [
     image: `${R2_PUBLIC_URL}/products/1787214318298-p-chains-1.jpg`,
     weight: 18.4,
     occasion: "Everyday",
-    collection: "Signature",
+    collection: "Classic",
     badge: "Trending",
-    description: "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages.",
+    description: "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps.",
   },
   {
     name: "Veer Classic Silver Kada",
@@ -71,9 +71,9 @@ const products = [
     image: `${R2_PUBLIC_URL}/products/1787214328782-p-kada-1.jpg`,
     weight: 42.5,
     occasion: "Everyday",
-    collection: "Signature",
+    collection: "Classic",
     badge: "Most Loved",
-    description: "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages.",
+    description: "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps.",
   },
   {
     name: "Ghungroo Bell Payal",
@@ -85,9 +85,9 @@ const products = [
     image: `${R2_PUBLIC_URL}/products/1787214332773-p-payal-1.jpg`,
     weight: 24.6,
     occasion: "Festive",
-    collection: "Signature",
+    collection: "Classic",
     badge: "Most Loved",
-    description: "Crafted in 925 hallmarked sterling silver and hand-polished across 14 stages.",
+    description: "Made in 925 BIS hallmarked pure silver and hand-polished in 14 steps.",
   },
   {
     name: "Laxmi Devotional Idol",
@@ -100,8 +100,8 @@ const products = [
     weight: 96.0,
     occasion: "Gifting",
     collection: "Temple",
-    badge: "Devotional",
-    description: "Crafted in 925 hallmarked sterling silver for temple and home worship.",
+    badge: "Puja Special",
+    description: "Made in 925 BIS hallmarked pure silver for temple and home puja.",
   },
 ];
 

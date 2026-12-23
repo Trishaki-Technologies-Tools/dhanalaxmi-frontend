@@ -24,16 +24,16 @@ import { PromoTriptych, PopularCategories, ShopByCategory } from "@/components/s
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dhanalaxmi Jeweler's — Luxury 925 Silver Jewelry" },
+      { title: "Dhanalaxmi Jewellers — Pure 925 Silver Jewellery" },
       {
         name: "description",
         content:
-          "Discover hallmarked 925 sterling silver rings, chains, pendants and temple idols — hand-finished heirlooms with insured shipping and lifetime polish.",
+          "Shop pure 925 hallmarked silver rings, chains, pendants and god idols — handmade jewellery with free insured delivery and lifetime polish.",
       },
-      { property: "og:title", content: "Dhanalaxmi Jeweler's — Luxury 925 Silver Jewelry" },
+      { property: "og:title", content: "Dhanalaxmi Jewellers — Pure 925 Silver Jewellery" },
       {
         property: "og:description",
-        content: "Hand-finished hallmarked sterling silver heirlooms since 1978.",
+        content: "Handmade 925 hallmarked silver jewellery trusted since 1978.",
       },
     ],
   }),
@@ -49,9 +49,9 @@ function EditorialCollections() {
       <div className="mx-auto max-w-[88rem] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="The Collections"
-            title="An edit for every occasion"
-            description="Photographed in our atelier — from everyday chains to temple idols cast in solid silver."
+            eyebrow="Our Collections"
+            title="Jewellery for every occasion"
+            description="Real photos of our silver — from daily wear chains to pure silver god idols for puja."
             align="left"
           />
           <Link
@@ -96,7 +96,7 @@ function EditorialCollections() {
                     {c.name}
                   </h3>
                   <span className="btn-luxe mt-4 inline-flex translate-y-4 items-center gap-2 rounded-full bg-background px-5 py-2.5 text-foreground opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                    Discover <ArrowRight className="size-3.5" />
+                    Explore <ArrowRight className="size-3.5" />
                   </span>
                 </div>
               </Link>
@@ -109,11 +109,11 @@ function EditorialCollections() {
 }
 
 const whyCards = [
-  { Icon: BadgeCheck, title: "Hallmarked Silver", copy: "Every piece BIS assayed at 92.5 purity." },
-  { Icon: Gem, title: "Premium Quality", copy: "Fourteen finishing stations, zero shortcuts." },
-  { Icon: Headphones, title: "Lifetime Support", copy: "Free re-polish and repair, forever." },
-  { Icon: ShieldCheck, title: "Secure Payments", copy: "Encrypted checkout, trusted gateways." },
-  { Icon: Truck, title: "Fast Delivery", copy: "Insured dispatch within 24 hours." },
+  { Icon: BadgeCheck, title: "Hallmarked Silver", copy: "Every piece is BIS tested for 92.5% purity." },
+  { Icon: Gem, title: "Best Quality", copy: "14 steps of hand finishing, no shortcuts." },
+  { Icon: Headphones, title: "Lifetime Support", copy: "Free re-polishing and repair anytime." },
+  { Icon: ShieldCheck, title: "Safe Payments", copy: "Safe online payment with trusted gateways." },
+  { Icon: Truck, title: "Fast Delivery", copy: "Insured shipping within 24 hours." },
 ];
 
 function Index() {
@@ -139,7 +139,7 @@ function Index() {
                 <div className="absolute -inset-4 rounded-[2rem] bg-warm-white" />
                 <img
                   src={editorialPortrait}
-                  alt="Model wearing a sterling silver leaf pendant"
+                  alt="Model wearing a 925 pure silver leaf pendant"
                   loading="lazy"
                   width={960}
                   height={1280}
@@ -149,16 +149,16 @@ function Index() {
             </Reveal>
             <div className="lg:col-span-4 lg:pl-4">
               <SectionHeading
-                eyebrow="The Silver Story"
-                title="Photographed, never staged."
-                description="Our campaigns are shot on real patrons in natural light — because silver should be judged the way it will be worn."
+                eyebrow="How We Make It"
+                title="Real photos, real shine."
+                description="We take real photos in natural light so you see the exact look of the silver you will wear."
                 align="left"
               />
               <div className="mt-8 space-y-5">
                 {[
-                  ["01", "Design & wax carving", "Sketched in-house, carved by master hands."],
-                  ["02", "Casting in 925 silver", "Certified grain, zero recycled fillers."],
-                  ["03", "Hand polish & hallmark", "Mirror lustre, BIS assayed and stamped."],
+                  ["01", "Design & hand carving", "Drawn by us and shaped carefully by skilled hands."],
+                  ["02", "Pure 925 silver casting", "Made with fresh pure silver, no old scrap mixed."],
+                  ["03", "Hand polish & hallmark", "Bright mirror shine, BIS tested and stamped."],
                 ].map(([n, t, c], i) => (
                   <Reveal key={n} delay={i * 0.1} className="flex gap-5 border-t border-border pt-5">
                     <span className="font-price text-lg text-maroon">{n}</span>
@@ -183,7 +183,7 @@ function Index() {
                 <div className="glass-card p-6 lg:translate-y-8">
                   <p className="font-price text-4xl">14</p>
                   <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                    Finishing stations per piece
+                    Steps of hand finishing
                   </p>
                 </div>
               </div>
@@ -196,8 +196,8 @@ function Index() {
         <div className="mx-auto max-w-[88rem] px-6 lg:px-10">
           <SectionHeading
             eyebrow="Why Dhanalaxmi"
-            title="The quiet luxury standard"
-            description="Five promises that accompany every keepsake box."
+            title="Our Promise of Purity"
+            description="Five promises that come with every jewellery box."
           />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {whyCards.map(({ Icon, title, copy }, i) => (
@@ -218,7 +218,7 @@ function Index() {
       <section className="bg-background py-20 lg:py-28">
         <div className="mx-auto max-w-[88rem] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Most Loved" title="Patron favorites" align="left" />
+            <SectionHeading eyebrow="Most Loved" title="Customer favorites" align="left" />
             <Link
               to="/shop"
               className="btn-luxe flex items-center gap-2 border-b border-maroon/30 pb-1 text-maroon transition-colors hover:border-maroon"
@@ -243,7 +243,7 @@ function Index() {
       <section className="bg-mist py-20 lg:py-28">
         <div className="mx-auto max-w-[88rem] px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="New Arrivals" title="Fresh from the atelier" align="left" />
+            <SectionHeading eyebrow="New Arrivals" title="Fresh new designs" align="left" />
             <Link
               to="/shop"
               className="btn-luxe flex items-center gap-2 border-b border-maroon/30 pb-1 text-maroon transition-colors hover:border-maroon"
@@ -264,21 +264,21 @@ function Index() {
       <section className="relative overflow-hidden bg-pearl py-20 lg:py-28">
         <div className="silver-halo pointer-events-none absolute -left-20 top-20 size-[26rem] opacity-60" />
         <div className="relative mx-auto max-w-[88rem] px-6 lg:px-10">
-          <SectionHeading eyebrow="Patron Stories" title="Words from our clients" />
+          <SectionHeading eyebrow="Customer Stories" title="What our customers say" />
           <div className="mt-14 grid gap-5 lg:grid-cols-3">
             {[
               [
-                "The finish is far beyond what I expected at this price. My anklets still look new after two years.",
+                "The finish is much better than what I expected at this price. My payal still looks brand new even after two years.",
                 "Sridevi R.",
                 "Chennai",
               ],
               [
-                "Bought a Laxmi idol for our new home. The detailing is temple-grade — genuinely heirloom quality.",
+                "Bought a Laxmi idol for our new home. The work on it is so fine and clean — feels like real temple silver.",
                 "Arvind K.",
                 "Bengaluru",
               ],
               [
-                "Packaging, certificate, polish cloth — everything felt like a luxury boutique experience.",
+                "The box, purity certificate, and cleaning cloth — everything felt very neat and trustworthy.",
                 "Nandini M.",
                 "Hyderabad",
               ],
@@ -314,7 +314,7 @@ function Index() {
           <div className="relative min-h-[18rem]">
             <img
               src={craftImage}
-              alt="Silversmith setting a stone into a silver pendant"
+              alt="Silver maker setting a stone into a silver pendant"
               loading="lazy"
               width={1400}
               height={1000}
@@ -322,13 +322,12 @@ function Index() {
             />
           </div>
           <div className="p-10 lg:p-16">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-silver">The Silver Letter</p>
+            <p className="text-[10px] uppercase tracking-[0.3em] text-silver">Stay Connected</p>
             <h2 className="mt-5 text-4xl leading-tight sm:text-5xl">
-              Private previews, <span className="italic">first.</span>
+              See new designs, <span className="italic">first.</span>
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed opacity-70">
-              Join our list for numbered drops, atelier stories and concierge appointments for
-              weddings and temple commissions.
+              Join our list for new silver designs, shop updates, and help with wedding or puja orders.
             </p>
             <form
               className="mt-9 flex flex-col gap-3 sm:flex-row"
@@ -349,7 +348,7 @@ function Index() {
               to="/contact"
               className="btn-luxe mt-8 inline-flex items-center gap-2 border-b border-primary-foreground/30 pb-1 transition-colors hover:border-primary-foreground"
             >
-              Book a consultation <ArrowUpRight className="size-4" />
+              Talk to us <ArrowUpRight className="size-4" />
             </Link>
           </div>
         </Reveal>
