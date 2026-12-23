@@ -21,7 +21,7 @@ import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
 import { r2Asset } from "@/lib/assets";
 
-const logo = r2Asset("website-assets/logo.webp");
+const logo = r2Asset("website-assets/navbar-logo.webp");
 
 const announcements = [
   "Complimentary insured shipping across India",

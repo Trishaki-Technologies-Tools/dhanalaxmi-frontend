@@ -9,10 +9,10 @@ export function r2Asset(key: string): string {
 }
 
 export const R2_LEGACY_ASSET_MAP: Record<string, string> = {
-  "logo.webp": "website-assets/logo.webp",
+  "logo.webp": "website-assets/navbar-logo.webp",
   "logo-white.webp": "website-assets/logo-white.webp",
-  "image.png": "website-assets/logo.webp",
-  "logo.png": "website-assets/logo.webp",
+  "image.png": "website-assets/navbar-logo.webp",
+  "logo.png": "website-assets/navbar-logo.webp",
   "logo-white.png": "website-assets/logo-white.webp",
   "cat-bracelets.jpg": "website-assets/1787214301271-cat-bracelets.jpg",
   "cat-chains.jpg": "website-assets/1787214302447-cat-chains.jpg",

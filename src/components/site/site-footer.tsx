@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Facebook, Youtube, MessageCircle } from "lucide-react";
 import { r2Asset } from "@/lib/assets";
 
-const logo = r2Asset("website-assets/logo.webp");
+const logo = r2Asset("website-assets/navbar-logo.webp");
 
 const columns = [
   {
